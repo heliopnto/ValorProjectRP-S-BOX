@@ -1,0 +1,5 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\weapons\w_models\w_knife_t\w_knife_t_color.tga"
+}

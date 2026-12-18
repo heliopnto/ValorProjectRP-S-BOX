@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\static_props\prop_market_crates_medium_color.tga"
+	"TextureDetail"		"materials/detail\wood_detail_01.tga"
+	"F_DETAIL_TEXTURE"		"1"
+	"g_vDetailTexCoordScale"		"[15 15]"
+	"g_flDetailBlendFactor"		"0.225000"
+}

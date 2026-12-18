@@ -1,0 +1,16 @@
+{
+  "id": "germany_mp40",
+  "name": "MP40",
+  "description": "Pistolet-mitrailleur allemand, calibre 9x19mm Parabellum",
+  "category": "Primary",
+  "model": "models/weapons/ge/mp40.vmdl",
+  "icon": "🔫",
+  "colorHex": "#8B0000",
+  "damage": 28,
+  "fireRate": 500.0,
+  "magazineSize": 32,
+  "maxAmmo": 160,
+  "reloadTime": 2.5,
+  "weight": 4.0,
+  "className": "weapon_mp40"
+}

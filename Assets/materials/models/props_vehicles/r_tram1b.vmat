@@ -1,0 +1,10 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_vehicles\r_tram1b_color.tga"
+	"F_TRANSLUCENT"		"1"
+	"TextureTranslucency"		"materials\models\props_vehicles\r_tram1b_trans.tga"
+	"TextureDetail"		"materials/models/props_vehicles/r_tram1b.tga"
+	"F_DETAIL_TEXTURE"		"1"
+	"g_flDetailBlendFactor"		"1.180000"
+}

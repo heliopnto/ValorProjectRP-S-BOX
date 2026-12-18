@@ -1,0 +1,5 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_exterior\ru_redwhite_tile_color.tga"
+}

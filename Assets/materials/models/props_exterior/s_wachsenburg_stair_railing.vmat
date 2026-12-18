@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_exterior\s_wachsenburg_stair_railing_color.tga"
+	"TextureNormal"		"materials\models\props_exterior\s_wachsenburg_stair_railing_normal.tga"
+}

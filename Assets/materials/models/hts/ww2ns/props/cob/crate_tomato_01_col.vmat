@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\hts\ww2ns\props\cob\crate_tomato_01_col_color.tga"
+	"TextureNormal"		"materials\models\hts\ww2ns\props\cob\crate_tomato_01_col_normal.tga"
+}

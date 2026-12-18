@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_supplies\german\ac_cot01_color.tga"
+	"TextureNormal"		"materials\models\props_supplies\german\ac_cot01_normal.tga"
+}

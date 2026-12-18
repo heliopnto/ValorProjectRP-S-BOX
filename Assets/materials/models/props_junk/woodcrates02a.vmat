@@ -1,0 +1,5 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_junk\woodcrates02a_color.tga"
+}

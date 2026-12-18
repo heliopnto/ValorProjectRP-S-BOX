@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_foliage\ash_bark_color.tga"
+	"TextureDetail"		"materials/detail\wood_bark.tga"
+	"F_DETAIL_TEXTURE"		"1"
+	"g_vDetailTexCoordScale"		"[4 4]"
+	"g_flDetailBlendFactor"		"0.800000"
+}

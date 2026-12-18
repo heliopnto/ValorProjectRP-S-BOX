@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\propper\rp_rockford_silent_v3\wood\inffence01_trans.tga"
+}

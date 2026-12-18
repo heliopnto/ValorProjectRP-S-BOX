@@ -1,0 +1,16 @@
+{
+  "id": "us_m1911",
+  "name": "M1911",
+  "description": "Pistolet semi-automatique standard, calibre .45 ACP",
+  "category": "Secondary",
+  "model": "models/weapons/us/m1911.vmdl",
+  "icon": "🔫",
+  "colorHex": "#4A5D4E",
+  "damage": 35,
+  "fireRate": 200.0,
+  "magazineSize": 7,
+  "maxAmmo": 49,
+  "reloadTime": 2.0,
+  "weight": 1.1,
+  "className": "weapon_m1911"
+}

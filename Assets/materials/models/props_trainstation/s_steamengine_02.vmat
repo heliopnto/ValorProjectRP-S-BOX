@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_trainstation\s_steamengine_02_color.tga"
+	"TextureNormal"		"materials\models\props_trainstation\s_steamengine_02_normal.tga"
+}

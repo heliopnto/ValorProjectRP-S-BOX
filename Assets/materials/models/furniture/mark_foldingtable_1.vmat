@@ -1,0 +1,5 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\furniture\mark_foldingtable_1_color.tga"
+}

@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"F_SPECULAR"		"1"
+	"TextureRoughness"		"[0.2551862811739756 0.2551862811739756 0.2551862811739756 0.000]"
+}

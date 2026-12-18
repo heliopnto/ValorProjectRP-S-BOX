@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_exterior\alba_sidewalk_l01c_color.tga"
+	"TextureNormal"		"materials\models\props_exterior\alba_sidewalk_l01c_normal.tga"
+}

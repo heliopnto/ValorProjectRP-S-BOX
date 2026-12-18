@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_foliage\shrub01a_spi_color.tga"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\props_foliage\shrub01a_spi_trans.tga"
+}

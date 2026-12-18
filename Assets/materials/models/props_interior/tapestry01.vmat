@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_interior\tapestry01_color.tga"
+	"TextureNormal"		"materials\models\props_interior\tapestry01_normal.tga"
+}

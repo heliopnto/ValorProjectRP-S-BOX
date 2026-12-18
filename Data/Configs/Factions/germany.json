@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "stringId": "germany",
+  "name": "Germany",
+  "description": "German Wehrmacht",
+  "colorHex": "#8B0000",
+  "icon": "🇩🇪",
+  "divisions": [
+    0
+  ],
+  "stringDivisions": [
+    "standard"
+  ]
+}

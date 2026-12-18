@@ -1,0 +1,10 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\hts\par_car_lift_01\mtl_par_car_lift_01_color.tga"
+	"TextureNormal"		"materials\models\hts\par_car_lift_01\mtl_par_car_lift_01_normal.tga"
+	"TextureAmbientOcclusion"		"materials\models\hts\par_car_lift_01\mtl_par_car_lift_01_ao.tga"
+	"g_flAmbientOcclusionDirectSpecular"		"0.000000"
+	"F_SPECULAR"		"1"
+	"TextureRoughness"		"[0.40539612786316653 0.40539612786316653 0.40539612786316653 0.000]"
+}

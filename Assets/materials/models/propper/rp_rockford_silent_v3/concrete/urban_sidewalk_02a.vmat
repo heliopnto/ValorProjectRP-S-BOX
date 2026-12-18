@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureDetail"		"materials/detail\detail_concrete_02_ssbump.tga"
+	"F_DETAIL_TEXTURE"		"1"
+	"g_vDetailTexCoordScale"		"[2.500000 2.500000]"
+	"g_flDetailBlendFactor"		"0.500000"
+}

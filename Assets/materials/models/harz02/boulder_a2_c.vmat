@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\harz02\boulder_a2_c_color.tga"
+	"TextureNormal"		"materials\models\harz02\boulder_a2_c_normal.tga"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\harz02\boulder_a2_c_trans.tga"
+	"g_vColorTint"		"[1.0 1.0 1.0 0.0]"
+}

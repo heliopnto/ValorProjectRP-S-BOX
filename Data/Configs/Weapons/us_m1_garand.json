@@ -1,0 +1,16 @@
+{
+  "id": "us_m1_garand",
+  "name": "M1 Garand",
+  "description": "Fusil semi-automatique standard de l'US Army, calibre .30-06",
+  "category": "Primary",
+  "model": "models/weapons/us/m1_garand.vmdl",
+  "icon": "🔫",
+  "colorHex": "#4A5D4E",
+  "damage": 45,
+  "fireRate": 180.0,
+  "magazineSize": 8,
+  "maxAmmo": 80,
+  "reloadTime": 3.0,
+  "weight": 4.3,
+  "className": "weapon_m1_garand"
+}

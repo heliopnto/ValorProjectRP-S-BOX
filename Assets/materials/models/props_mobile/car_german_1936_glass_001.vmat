@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_mobile\car_german_1936_glass_001_color.tga"
+	"F_SPECULAR"		"1"
+	"TextureRoughness"		"[0.24297347708446015 0.24297347708446015 0.24297347708446015 0.000]"
+	"F_TRANSLUCENT"		"1"
+	"TextureTranslucency"		"materials\models\props_mobile\car_german_1936_glass_001_trans.tga"
+}

@@ -1,0 +1,502 @@
+@using System
+@using System.IO
+@using System.Linq
+@using System.Threading.Tasks
+@using System.Text.Json
+@using Sandbox
+@using Sandbox.UI
+@using Valorprojectrp_ww2.Player
+@using Valorprojectrp_ww2.Factions
+@using Valorprojectrp_ww2.Jobs
+@namespace Valorprojectrp_ww2.UI
+@inherits PanelComponent
+
+<style>
+    .modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+    .modal {
+        background: white;
+        border-radius: 8px;
+        width: 90%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+    }
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+    .modal-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+    }
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+    .modal-body {
+        padding: 1.5rem;
+    }
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+    }
+    .form-input, .form-select, .form-textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    .form-textarea {
+        resize: vertical;
+    }
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        padding: 1rem;
+        border-top: 1px solid #eee;
+    }
+    .btn {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .btn-primary {
+        background: #007bff;
+        color: white;
+    }
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+    .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .chip {
+        padding: 0.4rem 0.8rem;
+        border: 1px solid #ccc;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 0.9rem;
+    }
+    .chip-selected {
+        background: #007bff;
+        color: white;
+        border-color: #007bff;
+    }
+</style>
+
+<root class="hll-menu @(IsOpen ? "is-open" : "")">
+    <div class="background-blur"></div>
+
+    <div class="main-container">
+        <div class="menu-header">
+            <div class="menu-title">
+                <span class="title-icon">⚔️</span>
+                WW2 ROLEPLAY
+            </div>
+            <div class="menu-subtitle">
+                Select your character
+            </div>
+        </div>
+
+        <div class="menu-content">
+            @if (_isLoading)
+            {
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">Loading characters...</div>
+                </div>
+            }
+            else if (_characters == null || !_characters.Any())
+            {
+                <div class="empty-state">
+                    <div class="empty-icon">👤</div>
+                    <div class="empty-title">No characters found</div>
+                    <div class="empty-text">
+                        You don't have any characters yet. Create your first character to begin.
+                    </div>
+                    <div class="create-button" onclick="@OpenCreateModal">
+                        CREATE CHARACTER
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="characters-list">
+                    @foreach (var character in _characters)
+                    {
+                        <div class="character-card" onclick="@(() => SelectCharacter(character))">
+                            <div class="character-info">
+                                <div class="character-name">
+                                    @character.FullName
+                                </div>
+                                <div class="character-details">
+                                    <div class="detail-row">
+                                        <span class="detail-label">Faction:</span>
+                                        <span class="detail-value">@(FactionManager.GetFaction(character.FactionStringId)?.Name ?? "Unknown")</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Division:</span>
+                                        <span class="detail-value">@(DivisionManager.GetDivision(character.DivisionStringId)?.Name ?? "Unknown")</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Rank:</span>
+                                        <span class="detail-value">@character.RankStringId.ToUpper()</span>
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(character.Description))
+                                    {
+                                        <div class="detail-row">
+                                            <span class="detail-label">Description:</span>
+                                            <span class="detail-value">@character.Description</span>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <div class="character-action">
+                                <button class="select-btn" onclick="@(() => SelectCharacter(character))">
+                                    SELECT
+                                </button>
+                                <button class="edit-btn" onclick="@(() => OpenEditModal(character))">
+                                    ⚙
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</root>
+
+<!-- Character Creation/Edit Modal -->
+@if (_showModal)
+{
+    <div class="modal-backdrop" onclick="@CloseModal"></div>
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">
+                @(_modalMode == "create" ? "CREATE CHARACTER" : "EDIT CHARACTER")
+            </div>
+            <button class="modal-close" onclick="@CloseModal">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>First Name:</label>
+                <input type="text" value:bind="@_currentCharacter.FirstName" class="form-input" />
+            </div>
+            <div class="form-group">
+                <label>Last Name:</label>
+                <input type="text" value:bind="@_currentCharacter.LastName" class="form-input" />
+            </div>
+            <div class="form-group">
+                <label>Age RP:</label>
+                <input type="text" value:bind="@_ageRPText" class="form-input" />
+            </div>
+            <div class="form-group">
+                <label>Sex:</label>
+                <div class="chip-row">
+                    @foreach (var sexOption in _sexOptions)
+                    {
+                        <div class="chip @(_currentCharacter.Sex == sexOption ? "chip-selected" : "")" onclick="@(() => SelectSex(sexOption))">
+                            @sexOption
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Height (cm):</label>
+                <input type="text" value:bind="@_heightCmText" class="form-input" />
+            </div>
+            <div class="form-group">
+                <label>Description:</label>
+                <textarea value:bind="@_currentCharacter.Description" class="form-textarea" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Appearance (placeholder):</label>
+                <input type="text" value:bind="@_currentCharacter.Appearance" class="form-input" />
+            </div>
+            <div class="form-group">
+                <label>Faction:</label>
+                <div class="chip-row">
+                    @foreach (var faction in _factions)
+                    {
+                        <div class="chip @(_currentCharacter.FactionStringId == faction.GetStringId() ? "chip-selected" : "")" onclick="@(() => SelectFaction(faction.GetStringId()))">
+                            @faction.Name
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Division:</label>
+                <div class="chip-row">
+                    @foreach (var division in _filteredDivisions)
+                    {
+                        <div class="chip @(_currentCharacter.DivisionStringId == division.GetStringId() ? "chip-selected" : "")" onclick="@(() => SelectDivision(division.GetStringId()))">
+                            @division.Name
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Rank:</label>
+                <input type="text" value:bind="@_currentCharacter.RankStringId" class="form-input" placeholder="e.g., private, pfc, corporal" />
+            </div>
+            <div class="form-group">
+                <label>Job ID (auto-generated):</label>
+                <input type="text" value="@_currentCharacter.JobId" class="form-input" readonly />
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="@CloseModal">CANCEL</button>
+            <button class="btn btn-primary" onclick="@SaveCharacter">SAVE</button>
+        </div>
+    </div>
+}
+
+@code 
+{
+    [Property] public bool IsOpen { get; set; } = true; // Open by default on spawn
+
+    private List<CharacterData> _characters = new();
+    private bool _isLoading = true;
+
+    // Modal state
+    private bool _showModal = false;
+    private string _modalMode = ""; // "create" or "edit"
+    private CharacterData _currentCharacter = new CharacterData();
+
+    // Cached data for dropdowns
+    private List<FactionDefinition> _factions = new();
+    private List<DivisionDefinition> _divisions = new();
+    private List<DivisionDefinition> _filteredDivisions = new();
+    private readonly string[] _sexOptions = new[] { "Male", "Female", "Other" };
+
+    // String-backed wrappers for numeric fields, since text binding works on strings.
+    private string _ageRPText
+    {
+        get => _currentCharacter.AgeRP.ToString();
+        set { if (int.TryParse(value, out var v)) _currentCharacter.AgeRP = v; }
+    }
+    private string _heightCmText
+    {
+        get => _currentCharacter.HeightCm.ToString();
+        set { if (int.TryParse(value, out var v)) _currentCharacter.HeightCm = v; }
+    }
+
+    // --------------------------------------------------------------
+    // Lifecycle – PanelComponent inherits from Component, so we use
+    // OnStart (not OnAfterRenderAsync, which doesn't exist here).
+    // --------------------------------------------------------------
+    protected override void OnStart()
+    {
+        base.OnStart();
+        LoadCharacters();
+        LoadFactionsAndDivisions();
+        _isLoading = false;
+        StateHasChanged();
+    }
+
+    // --------------------------------------------------------------
+    // Load characters for the *local* player (UI is per‑player)
+    // --------------------------------------------------------------
+    private void LoadCharacters()
+    {
+        // The UI is instantiated for each player, so we can safely use the local player.
+        var connection = Connection.Local;
+        if (connection == null)
+        {
+            _characters = new List<CharacterData>();
+            return;
+        }
+
+        // In a real game you would use the SteamID; for now we fall back to the connection ID.
+        // TODO: replace with actual SteamID when available.
+        var steamId = connection.Id.ToString();
+
+        _characters = CharacterManager.GetAllCharacters(steamId).ToList();
+    }
+
+    // --------------------------------------------------------------
+    // Load factions and divisions for dropdowns
+    // --------------------------------------------------------------
+    private void LoadFactionsAndDivisions()
+    {
+        // Load all factions and divisions from managers (static, already initialized)
+        _factions = FactionManager.AllFactionsByStringId.Values.ToList();
+        _divisions = DivisionManager.AllDivisionsByStringId.Values.ToList();
+    }
+
+    // --------------------------------------------------------------
+    // UI actions for character selection
+    // --------------------------------------------------------------
+    private void SelectCharacter(CharacterData character)
+    {
+        var connection = Connection.Local;
+        if (connection == null) return;
+
+        var playerGo = connection.GetPlayerGameObject();
+        if (playerGo == null) return;
+
+        var playerState = playerGo.GetComponent<PlayerState>();
+        if (playerState == null) return;
+
+        // Activate the character (updates faction/division/job in PlayerState)
+        playerState.SetActiveCharacter(character);
+
+        // Assign the job – this will also trigger the spawn point logic.
+        JobManager.AssignJob(connection, character.JobId);
+
+        IsOpen = false; // close the menu
+    }
+
+    // --------------------------------------------------------------
+    // Modal actions
+    // --------------------------------------------------------------
+    private void OpenCreateModal()
+    {
+        _currentCharacter = new CharacterData
+        {
+            AgeRP = 18,
+            HeightCm = 170,
+            RankStringId = "private"
+        };
+        // Initialize filtered divisions based on default (empty) faction
+        _filteredDivisions = new List<DivisionDefinition>();
+        // Update JobId based on initial values
+        _currentCharacter.UpdateJobId();
+        _modalMode = "create";
+        _showModal = true;
+        StateHasChanged();
+    }
+
+    private void OpenEditModal(CharacterData character)
+    {
+        // Make a copy for editing
+        _currentCharacter = new CharacterData
+        {
+            Id = character.Id,
+            SteamId = character.SteamId,
+            FirstName = character.FirstName,
+            LastName = character.LastName,
+            AgeRP = character.AgeRP,
+            Description = character.Description,
+            Sex = character.Sex,
+            HeightCm = character.HeightCm,
+            Appearance = character.Appearance,
+            FactionStringId = character.FactionStringId,
+            DivisionStringId = character.DivisionStringId,
+            RankStringId = character.RankStringId,
+            JobId = character.JobId
+        };
+        // Update filtered divisions based on the character's faction
+        if (!string.IsNullOrEmpty(_currentCharacter.FactionStringId))
+        {
+            _filteredDivisions = _divisions
+                .Where(d => d.GetStringFactionId().Equals(_currentCharacter.FactionStringId, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+        else
+        {
+            _filteredDivisions = new List<DivisionDefinition>();
+        }
+        // Ensure JobId is consistent with faction/division/rank
+        _currentCharacter.UpdateJobId();
+        _modalMode = "edit";
+        _showModal = true;
+        StateHasChanged();
+    }
+
+    private void CloseModal()
+    {
+        _showModal = false;
+        _currentCharacter = new CharacterData();
+        StateHasChanged();
+    }
+
+    private void SaveCharacter()
+    {
+        // Auto-generate JobId based on faction, division, rank
+        _currentCharacter.UpdateJobId();
+
+        var connection = Connection.Local;
+        if (connection == null)
+        {
+            CloseModal();
+            return;
+        }
+
+        // TODO: replace with actual SteamID when available
+        var steamId = connection.Id.ToString();
+        _currentCharacter.SteamId = steamId;
+
+        if (_modalMode == "create")
+        {
+            CharacterManager.CreateCharacter(steamId, _currentCharacter);
+        }
+        else if (_modalMode == "edit")
+        {
+            CharacterManager.UpdateCharacter(steamId, _currentCharacter);
+        }
+
+        // Refresh character list
+        LoadCharacters();
+        CloseModal();
+    }
+
+    // Called when a sex chip is clicked
+    private void SelectSex(string sex)
+    {
+        _currentCharacter.Sex = sex;
+        StateHasChanged();
+    }
+
+    // Called when a faction chip is clicked - updates filtered divisions
+    private void SelectFaction(string factionId)
+    {
+        _currentCharacter.FactionStringId = factionId;
+        _filteredDivisions = _divisions
+            .Where(d => d.GetStringFactionId().Equals(factionId, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        // Reset division selection when faction changes
+        _currentCharacter.DivisionStringId = "";
+        _currentCharacter.UpdateJobId(); // Update JobId when faction changes
+        StateHasChanged();
+    }
+
+    // Called when a division chip is clicked
+    private void SelectDivision(string divisionId)
+    {
+        _currentCharacter.DivisionStringId = divisionId;
+        _currentCharacter.UpdateJobId(); // Update JobId when division changes
+        StateHasChanged();
+    }
+
+    protected override int BuildHash()
+        => System.HashCode.Combine(IsOpen, _isLoading, _characters?.Count ?? 0, _showModal, _modalMode);
+}

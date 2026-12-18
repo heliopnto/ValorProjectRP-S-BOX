@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_mobile\car_german_1936_wheel_001a_color.tga"
+	"TextureNormal"		"materials\models\props_mobile\car_german_1936_wheel_001a_normal.tga"
+	"g_vColorTint"		"[1.0 1.0 1.0 0.0]"
+}

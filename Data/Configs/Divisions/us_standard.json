@@ -1,0 +1,18 @@
+{
+  "factionId": 0,
+  "stringFactionId": "us_army",
+  "id": 0,
+  "stringId": "us_standard",
+  "name": "Infantry Division",
+  "description": "Standard US Army Infantry Unit",
+  "colorHex": "#004080",
+  "icon": "👢",
+  "defaultSpawnPoints": [
+    "us_spawn_point"
+  ],
+  "availableJobs": [
+    "us_rifleman",
+    "us_officer",
+    "us_medic"
+  ]
+}

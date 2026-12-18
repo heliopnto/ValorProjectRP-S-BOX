@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\hts\ww2ns\props\mp\mp_hub_allies_wood_pallet_cloth_col_color.tga"
+	"TextureNormal"		"materials\models\hts\ww2ns\props\mp\mp_hub_allies_wood_pallet_cloth_col_normal.tga"
+	"F_TRANSLUCENT"		"1"
+	"TextureTranslucency"		"materials\models\hts\ww2ns\props\mp\mp_hub_allies_wood_pallet_cloth_col_trans.tga"
+}

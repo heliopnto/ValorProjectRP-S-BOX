@@ -1,0 +1,21 @@
+{
+  "mapName": "vmap1",
+  "spawnPoints": {
+    "us_spawn_point": {
+      "position": { "x": -1000.0, "y": 0.0, "z": 100.0 },
+      "description": "US Army main spawn"
+    },
+    "germany_spawn_point": {
+      "position": { "x": 1000.0, "y": 0.0, "z": 100.0 },
+      "description": "Germany main spawn"
+    },
+    "us_flag_zone": {
+      "position": { "x": -500.0, "y": 0.0, "z": 50.0 },
+      "description": "US Army flag zone"
+    },
+    "germany_flag_zone": {
+      "position": { "x": 500.0, "y": 0.0, "z": 50.0 },
+      "description": "Germany flag zone"
+    }
+  }
+}

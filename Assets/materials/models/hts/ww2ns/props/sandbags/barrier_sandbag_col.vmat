@@ -1,0 +1,10 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\hts\ww2ns\props\sandbags\barrier_sandbag_col_color.tga"
+	"TextureNormal"		"materials\models\hts\ww2ns\props\sandbags\barrier_sandbag_col_normal.tga"
+	"TextureAmbientOcclusion"		"materials\models\hts\ww2ns\props\sandbags\barrier_sandbag_col_ao.tga"
+	"g_flAmbientOcclusionDirectSpecular"		"0.000000"
+	"F_SPECULAR"		"1"
+	"TextureRoughness"		"materials\models\hts\ww2ns\props\sandbags\barrier_sandbag_col_rough.tga"
+}

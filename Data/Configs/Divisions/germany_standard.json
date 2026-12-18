@@ -1,0 +1,18 @@
+{
+  "factionId": 1,
+  "stringFactionId": "germany",
+  "id": 0,
+  "stringId": "germany_standard",
+  "name": "Infanterie Division",
+  "description": "Standard German Infantry Unit",
+  "colorHex": "#8B0000",
+  "icon": "👢",
+  "defaultSpawnPoints": [
+    "germany_spawn_point"
+  ],
+  "availableJobs": [
+    "germany_rifleman",
+    "germany_officer",
+    "germany_medic"
+  ]
+}

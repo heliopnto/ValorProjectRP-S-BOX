@@ -1,0 +1,22 @@
+{
+  "publish": {
+    "Enabled": false,
+    "ProjectConfig": {
+      "Title": "Falaise Test",
+      "Type": "map",
+      "Org": "local",
+      "Ident": "falaisetest",
+      "Schema": 0,
+      "IncludeSourceFiles": false,
+      "Resources": null,
+      "PackageReferences": [],
+      "EditorReferences": [],
+      "Mounts": null,
+      "IsStandaloneOnly": false,
+      "Metadata": {
+        "SingleAssetSource": "maps/falaise test.vmap"
+      }
+    }
+  },
+  "guid": "62319fb0-2379-471f-a26b-c941c56d814d"
+}

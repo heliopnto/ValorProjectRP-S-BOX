@@ -1,0 +1,40 @@
+@* Code/UI/Hud.razor *@
+@using System;
+@using Sandbox;
+@using Valorprojectrp_ww2.Player;
+@inherits PanelComponent
+
+<root class="ww2-hud">
+    
+    <div class="job-display" style="background-color: @JobColor.Hex">
+        <span class="job-icon">@JobIcon</span>
+        <span class="job-name">@JobName</span>
+    </div>
+
+</root>
+
+@code {
+    private GameObject PlayerObject => Scene.GetAllComponents<PlayerState>()
+        .FirstOrDefault(p => p.Network.IsOwner)?.GameObject;
+    
+    private JobComponent JobComp => PlayerObject?.Components.Get<JobComponent>();
+
+    private string JobName => JobComp?.GetJobName() ?? "Sans emploi";
+    private string JobIcon => JobComp?.CurrentJob?.Icon ?? "❓";
+    private Color JobColor => JobComp?.GetJobColor() ?? Color.Gray;
+
+    protected override int BuildHash()
+        => System.HashCode.Combine(JobName, JobIcon, JobColor);
+}
+
+<style>
+    .ww2-hud { position: fixed; inset: 0; pointer-events: none; }
+    .job-display {
+        position: absolute; top: 20px; left: 20px;
+        padding: 12px 20px; border-radius: 8px;
+        display: flex; align-items: center; gap: 10px;
+        font-size: 16px; font-weight: bold; color: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .job-icon { font-size: 24px; }
+</style>

@@ -1,0 +1,16 @@
+{
+  "id": "us_m1_carbine",
+  "name": "M1 Carbine",
+  "description": "Carabine légère semi-automatique, calibre .30 Carbine",
+  "category": "Primary",
+  "model": "models/weapons/us/m1_carbine.vmdl",
+  "icon": "🔫",
+  "colorHex": "#4A5D4E",
+  "damage": 30,
+  "fireRate": 240.0,
+  "magazineSize": 15,
+  "maxAmmo": 120,
+  "reloadTime": 2.5,
+  "weight": 2.4,
+  "className": "weapon_m1_carbine"
+}

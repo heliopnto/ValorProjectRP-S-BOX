@@ -1,0 +1,14 @@
+{
+  "id": 0,
+  "stringId": "us_army",
+  "name": "US Army",
+  "description": "United States Armed Forces",
+  "colorHex": "#004080",
+  "icon": "🇺🇸",
+  "divisions": [
+    0
+  ],
+  "stringDivisions": [
+    "standard"
+  ]
+}

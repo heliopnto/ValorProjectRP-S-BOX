@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\hts\ww2ns\props\usa\crate_ration_c_col_color.tga"
+	"TextureNormal"		"materials\models\hts\ww2ns\props\usa\crate_ration_c_col_normal.tga"
+}

@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_foliage\branches_farm01_color.tga"
+	"F_TRANSLUCENT"		"1"
+	"TextureTranslucency"		"materials\models\props_foliage\branches_farm01_trans.tga"
+}

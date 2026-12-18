@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>package.conna.inventory_system</name>
+    </assembly>
+    <members>
+        <member name="T:Conna.Inventory.IContainerItem">
+            <summary>
+            Implement this interface on an item if the item can contain other items.
+            </summary>
+        </member>
+        <member name="T:Conna.Inventory.IResourceItem">
+            <summary>
+            An interface to describe a resource item.
+            </summary>
+        </member>
+        <member name="P:Conna.Inventory.InventoryViewer.ContainerIds">
+            <summary>
+            All container ids that this inventory viewer can see.
+            </summary>
+        </member>
+        <member name="P:Conna.Inventory.ItemResource.ItemName">
+            <summary>
+            The item name.
+            </summary>
+        </member>
+        <member name="P:Conna.Inventory.ItemResource.UniqueId">
+            <summary>
+            The unique id of the item.
+            </summary>
+        </member>
+        <member name="P:Conna.Inventory.ItemResource.Description">
+            <summary>
+            The item description.
+            </summary>
+        </member>
+        <member name="P:Conna.Inventory.ItemResource.Icon">
+            <summary>
+            The icon to use for the item.
+            </summary>
+        </member>
+        <member name="P:Conna.Inventory.ItemResource.Tags">
+            <summary>
+            A list of tags that describe the item.
+            </summary>
+        </member>
+    </members>
+</doc>

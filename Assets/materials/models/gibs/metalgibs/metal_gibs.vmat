@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\gibs\metalgibs\metal_gibs_color.tga"
+	"TextureAmbientOcclusion"		"materials\models\gibs\metalgibs\metal_gibs_ao.tga"
+	"g_flAmbientOcclusionDirectSpecular"		"0.000000"
+	"g_vColorTint"		"[1.0 1.0 1.0 0.0]"
+}

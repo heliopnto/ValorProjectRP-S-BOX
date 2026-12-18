@@ -1,0 +1,22 @@
+{
+  "publish": {
+    "Enabled": false,
+    "ProjectConfig": {
+      "Title": "Falaiseimport",
+      "Type": "map",
+      "Org": "local",
+      "Ident": "falaiseimport",
+      "Schema": 0,
+      "IncludeSourceFiles": false,
+      "Resources": null,
+      "PackageReferences": [],
+      "EditorReferences": [],
+      "Mounts": null,
+      "IsStandaloneOnly": false,
+      "Metadata": {
+        "SingleAssetSource": "maps/falaiseimport.vmap"
+      }
+    }
+  },
+  "guid": "212b75e9-f059-4bde-93fa-3da9fb42ef23"
+}

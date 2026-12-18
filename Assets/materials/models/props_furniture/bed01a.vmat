@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_furniture\bed01a_color.tga"
+	"TextureNormal"		"materials\models\props_furniture\bed01a_normal.tga"
+}

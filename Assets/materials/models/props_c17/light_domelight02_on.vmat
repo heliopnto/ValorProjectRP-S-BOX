@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_c17\light_domelight02_on_color.tga"
+	"F_SELF_ILLUM"		"1"
+	"TextureSelfIllumMask"		"materials\models\props_c17\light_domelight02_on_selfillum.tga"
+	"g_vSelfIllumTint"		"[1.0 1.0 1.0 0.0]"
+}

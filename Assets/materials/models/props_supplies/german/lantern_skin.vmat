@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_supplies\german\lantern_skin_color.tga"
+	"TextureNormal"		"materials\models\props_supplies\german\lantern_skin_normal.tga"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\props_supplies\german\lantern_skin_trans.tga"
+}

@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_lighting\lightfixture02aon_color.tga"
+	"F_SELF_ILLUM"		"1"
+	"TextureSelfIllumMask"		"materials\models\props_lighting\lightfixture02aon_selfillum.tga"
+}

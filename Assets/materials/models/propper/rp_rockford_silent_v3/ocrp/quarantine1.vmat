@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"F_SELF_ILLUM"		"1"
+	"TextureSelfIllumMask"		"materials\models\propper\rp_rockford_silent_v3\ocrp\quarantine1_selfillum.tga"
+}

@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\cliffs\rocks02_color.tga"
+	"TextureDetail"		"materials/detail\rock_detail_01.tga"
+	"F_DETAIL_TEXTURE"		"1"
+	"g_vDetailTexCoordScale"		"[5.3974 5.3974]"
+	"g_flDetailBlendFactor"		"0.800000"
+}

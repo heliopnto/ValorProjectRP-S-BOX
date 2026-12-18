@@ -1,0 +1,5 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_farm\sme_ciderdoorfrmoutter_04_color.tga"
+}

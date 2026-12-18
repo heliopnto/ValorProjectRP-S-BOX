@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\hts\par_war_map_table_01\mtl_par_conference_table_01_color.tga"
+	"F_SPECULAR"		"1"
+	"TextureRoughness"		"[0.284322187517076 0.284322187517076 0.284322187517076 0.000]"
+}

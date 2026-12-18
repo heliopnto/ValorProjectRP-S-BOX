@@ -1,0 +1,88 @@
+@using System;
+@using Sandbox;
+@namespace Valorprojectrp_ww2.UI
+@inherits PanelComponent
+
+<root class="hll-menu @(IsOpen ? "is-open" : "")">
+    <div class="background-blur"></div>
+
+    <div class="main-container">
+        <div class="menu-header">
+            <div class="menu-title">
+                <span class="title-icon">⚔️</span>
+                WW2 ROLEPLAY
+            </div>
+            <div class="menu-subtitle">
+                Select an option
+            </div>
+        </div>
+
+        <div class="menu-content">
+            <div class="main-menu-options">
+                <button class="menu-btn" onclick=@OnPlay>
+                    <span class="menu-icon">▶️</span>
+                    JOUER
+                </button>
+                <button class="menu-btn" onclick=@OnOptions>
+                    <span class="menu-icon">⚙️</span>
+                    OPTIONS
+                </button>
+                <button class="menu-btn" onclick=@OnCredits>
+                    <span class="menu-icon">📜</span>
+                    CRÉDITS
+                </button>
+                <button class="menu-btn" onclick=@OnQuit>
+                    <span class="menu-icon">🚪</span>
+                    QUITTER
+                </button>
+            </div>
+        </div>
+    </div>
+</root>
+
+@code {
+    [Property] public bool IsOpen { get; set; } = true; // Open by default on spawn
+
+    private void OnPlay()
+    {
+        Log.Info("[MainMenu] Play button clicked");
+        IsOpen = false;
+
+        // Show the CharacterMenu
+        var connection = Connection.Local;
+        if (connection != null)
+        {
+            var playerGo = connection.GetPlayerGameObject();
+            if (playerGo != null)
+            {
+                var characterMenu = playerGo.Components.GetOrCreate<CharacterMenu>();
+                characterMenu.IsOpen = true;
+            }
+        }
+    }
+
+    private void OnOptions()
+    {
+        Log.Info("[MainMenu] Options button clicked");
+        // TODO: implement options menu
+    }
+
+    private void OnCredits()
+    {
+        Log.Info("[MainMenu] Credits button clicked");
+        // TODO: implement credits screen
+    }
+
+    private void OnQuit()
+    {
+        Log.Info("[MainMenu] Quit button clicked");
+        // In s&box, we can disconnect the player or exit the game?
+        // For now, just close the menu and maybe do nothing.
+        IsOpen = false;
+        // Optionally, we could call Game.Exit() but that might be too harsh.
+        // We'll just close the menu.
+    }
+
+    protected override int BuildHash()
+        => System.HashCode.Combine(IsOpen);
+}

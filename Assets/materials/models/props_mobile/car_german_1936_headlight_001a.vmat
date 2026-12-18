@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_mobile\car_german_1936_headlight_001a_color.tga"
+	"F_SELF_ILLUM"		"1"
+	"TextureSelfIllumMask"		"materials\models\props_mobile\car_german_1936_headlight_001a_selfillum.tga"
+	"g_vColorTint"		"[1.0 1.0 1.0 0.0]"
+}

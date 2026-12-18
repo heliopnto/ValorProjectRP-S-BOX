@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\cliffs\rocks_vegetation_color.tga"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\cliffs\rocks_vegetation_trans.tga"
+}

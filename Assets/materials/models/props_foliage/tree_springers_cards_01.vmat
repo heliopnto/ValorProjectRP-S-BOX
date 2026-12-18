@@ -1,0 +1,12 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_foliage\tree_springers_cards_01_color.tga"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\props_foliage\tree_springers_cards_01_trans.tga"
+	"g_vColorTint"		"[1.3 1.4 1.5 0.0]"
+	"TextureDetail"		"materials/maxofs2d/terrain_detail.tga"
+	"F_DETAIL_TEXTURE"		"1"
+	"g_vDetailTexCoordScale"		"[12 12]"
+	"g_flDetailBlendFactor"		"0.800000"
+}

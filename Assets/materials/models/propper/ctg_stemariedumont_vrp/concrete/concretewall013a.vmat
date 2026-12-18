@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureDetail"		"materials/detail\noise_detail_01.tga"
+	"F_DETAIL_TEXTURE"		"1"
+	"g_vDetailTexCoordScale"		"[7.345000 7.345000]"
+	"g_flDetailBlendFactor"		"0.200000"
+}

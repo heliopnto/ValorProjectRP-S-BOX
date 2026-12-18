@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_carentan\rd_steps01_color.tga"
+	"TextureNormal"		"materials\models\props_carentan\rd_steps01_normal.tga"
+	"TextureAmbientOcclusion"		"materials\models\props_carentan\rd_steps01_ao.tga"
+	"g_flAmbientOcclusionDirectSpecular"		"0.000000"
+}

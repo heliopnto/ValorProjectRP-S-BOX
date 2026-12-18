@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_exterior\alba_structure_tudor02_color.tga"
+	"TextureNormal"		"materials\models\props_exterior\alba_structure_tudor02_normal.tga"
+}

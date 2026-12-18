@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_streetdetail\metal_black_002a_color.tga"
+	"TextureNormal"		"materials\models\props_streetdetail\metal_black_002a_normal.tga"
+	"F_SPECULAR"		"1"
+	"TextureRoughness"		"[0.2551862811739756 0.2551862811739756 0.2551862811739756 0.000]"
+	"g_vColorTint"		"[1.0 1.0 1.0 0.0]"
+}

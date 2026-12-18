@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\props_foliage\bushgreen_trans.tga"
+}

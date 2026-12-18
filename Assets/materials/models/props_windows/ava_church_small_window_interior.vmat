@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_windows\ava_church_small_window_interior_color.tga"
+	"F_SELF_ILLUM"		"1"
+	"TextureSelfIllumMask"		"materials\models\props_windows\ava_church_small_window_interior_selfillum.tga"
+}

@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"F_SELF_ILLUM"		"1"
+	"TextureSelfIllumMask"		"materials\models\propper\ctg_stemariedumont_v3_d\glass\glasswindow044b_selfillum.tga"
+}

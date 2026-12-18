@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\hts\ww2ns\props\fra\fra_tractor_chassis_01_col_color.tga"
+	"TextureNormal"		"materials\models\hts\ww2ns\props\fra\fra_tractor_chassis_01_col_normal.tga"
+	"F_SPECULAR"		"1"
+	"TextureRoughness"		"[0.2879533581574851 0.2879533581574851 0.2879533581574851 0.000]"
+}

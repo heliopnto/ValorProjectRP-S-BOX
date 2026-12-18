@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\static_props\german_table_destroyed_color.tga"
+	"TextureNormal"		"materials\models\static_props\german_table_destroyed_normal.tga"
+	"F_SPECULAR"		"1"
+	"TextureRoughness"		"materials\models\static_props\german_table_destroyed_rough.tga"
+}

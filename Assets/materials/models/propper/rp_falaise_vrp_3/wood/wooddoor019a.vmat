@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureDetail"		"materials/detail\plaster_detail_01.tga"
+	"F_DETAIL_TEXTURE"		"1"
+	"g_vDetailTexCoordScale"		"[4.545000 4.545000]"
+	"g_flDetailBlendFactor"		"0.800000"
+}

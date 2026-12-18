@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\static_props\prop_church_paintings_a_color.tga"
+	"TextureNormal"		"materials\models\static_props\prop_church_paintings_a_normal.tga"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "germany_mg42",
+  "name": "MG42",
+  "description": "Mitrailleuse légère à cadence de tir élevée, calibre 7.92x57mm",
+  "category": "Primary",
+  "model": "models/weapons/ge/mg42.vmdl",
+  "icon": "🔫",
+  "colorHex": "#8B0000",
+  "damage": 42,
+  "fireRate": 1200.0,
+  "magazineSize": 50,
+  "maxAmmo": 300,
+  "reloadTime": 6.0,
+  "weight": 11.6,
+  "className": "weapon_mg42"
+}

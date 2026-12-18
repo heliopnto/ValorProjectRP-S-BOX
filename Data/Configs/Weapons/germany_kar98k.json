@@ -1,0 +1,16 @@
+{
+  "id": "germany_kar98k",
+  "name": "Kar98k",
+  "description": "Fusil à verrou standard de la Wehrmacht, calibre 7.92x57mm",
+  "category": "Primary",
+  "model": "models/weapons/ge/kar98k.vmdl",
+  "icon": "🔫",
+  "colorHex": "#8B0000",
+  "damage": 50,
+  "fireRate": 30.0,
+  "magazineSize": 5,
+  "maxAmmo": 50,
+  "reloadTime": 3.5,
+  "weight": 3.9,
+  "className": "weapon_kar98k"
+}

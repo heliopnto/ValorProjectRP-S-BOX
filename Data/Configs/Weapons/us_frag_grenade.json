@@ -1,0 +1,16 @@
+{
+  "id": "us_frag_grenade",
+  "name": "Mk 2 Grenade",
+  "description": "Grenade à fragmentation standard (\"Ananas\")",
+  "category": "Grenade",
+  "model": "models/weapons/us/frag_grenade.vmdl",
+  "icon": "💣",
+  "colorHex": "#FF6B35",
+  "damage": 150,
+  "fireRate": 0.0,
+  "magazineSize": 1,
+  "maxAmmo": 2,
+  "reloadTime": 0.0,
+  "weight": 0.6,
+  "className": "weapon_frag_grenade_us"
+}

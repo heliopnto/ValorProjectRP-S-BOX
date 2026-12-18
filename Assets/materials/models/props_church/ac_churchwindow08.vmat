@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureNormal"		"materials\models\props_church\ac_churchwindow08_normal.tga"
+	"TextureAmbientOcclusion"		"materials\models\props_church\ac_churchwindow08_ao.tga"
+	"g_flAmbientOcclusionDirectSpecular"		"0.000000"
+	"F_TRANSLUCENT"		"1"
+	"TextureTranslucency"		"materials\models\props_church\ac_churchwindow08_trans.tga"
+}

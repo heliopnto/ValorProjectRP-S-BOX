@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\harz02\ground_mossy_color.tga"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\harz02\ground_mossy_trans.tga"
+	"g_vColorTint"		"[1.0 1.0 1.0 0.0]"
+}

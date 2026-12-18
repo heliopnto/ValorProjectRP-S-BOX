@@ -1,0 +1,16 @@
+{
+  "id": "germany_frag_grenade",
+  "name": "Stielhandgranate 24",
+  "description": "Grenade à manche allemande (\"Bâton\"), grenade à fragmentation",
+  "category": "Grenade",
+  "model": "models/weapons/ge/stielhandgranate.vmdl",
+  "icon": "💣",
+  "colorHex": "#FF6B35",
+  "damage": 150,
+  "fireRate": 0.0,
+  "magazineSize": 1,
+  "maxAmmo": 2,
+  "reloadTime": 0.0,
+  "weight": 0.6,
+  "className": "weapon_frag_grenade_ge"
+}

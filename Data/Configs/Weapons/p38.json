@@ -1,0 +1,16 @@
+{
+  "id": "germany_p38",
+  "name": "P38",
+  "description": "Pistolet semi-automatique standard, calibre 9x19mm",
+  "category": "Secondary",
+  "model": "models/weapons/ge/p38.vmdl",
+  "icon": "🔫",
+  "colorHex": "#8B0000",
+  "damage": 32,
+  "fireRate": 180.0,
+  "magazineSize": 8,
+  "maxAmmo": 48,
+  "reloadTime": 2.2,
+  "weight": 0.95,
+  "className": "weapon_p38"
+}

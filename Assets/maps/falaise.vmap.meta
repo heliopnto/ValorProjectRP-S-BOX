@@ -1,0 +1,22 @@
+{
+  "publish": {
+    "Enabled": false,
+    "ProjectConfig": {
+      "Title": "Falaise",
+      "Type": "map",
+      "Org": "local",
+      "Ident": "falaise",
+      "Schema": 0,
+      "IncludeSourceFiles": false,
+      "Resources": null,
+      "PackageReferences": [],
+      "EditorReferences": [],
+      "Mounts": null,
+      "IsStandaloneOnly": false,
+      "Metadata": {
+        "SingleAssetSource": "maps/falaise.vmap"
+      }
+    }
+  },
+  "guid": "5c92b746-7eaa-40dc-b5d2-17b62ea3060d"
+}

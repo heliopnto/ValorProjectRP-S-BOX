@@ -1,0 +1,383 @@
+@using System;
+@using System.Linq;
+@using Sandbox;
+@using Valorprojectrp_ww2.Factions;
+@using Valorprojectrp_ww2.Jobs;
+@namespace Valorprojectrp_ww2.UI
+@inherits PanelComponent
+
+<root class="hll-menu @(IsOpen ? "is-open" : "")">
+    <div class="background-blur"></div>
+
+    <div class="main-container">
+        <div class="menu-header">
+            <div class="menu-title">
+                <span class="title-icon">⚔️</span>
+                HLL JOB SELECTION
+            </div>
+            <div class="menu-subtitle">
+                Choose your role on the battlefield
+            </div>
+        </div>
+
+        <div class="menu-content">
+            @if (CurrentState == MenuState.Faction)
+            {
+                <!-- FACTION SELECTION -->
+                @if (!FactionManager.AllFactionsByStringId.Any())
+                {
+                    <div class="loading-state">
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text">Loading factions...</div>
+                        <div class="loading-subtext">Please wait while we prepare the armies</div>
+                    </div>
+                }
+                else
+                {
+                    var factions = FactionManager.AllFactionsByStringId.Values.Where(f => f.GetStringId() != "none");
+                    @if (!factions.Any())
+                    {
+                        <div class="empty-state">
+                            <div class="empty-icon">⚠️</div>
+                            <div class="empty-title">No factions available</div>
+                            <div class="empty-text">
+                                It seems there are no factions configured. Please check the game settings or configuration files.
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="faction-selection">
+                            @foreach (var faction in factions)
+                            {
+                                <div class="faction-card @(faction.GetStringId().ToLower())"
+                                     onclick=@(() => SelectFaction(faction.GetStringId()))>
+                                    <div class="flag-container">
+                                        <img class="flag-image" src="@GetFactionFlagUrl(faction.GetStringId())" alt="@faction.Name flag">
+                                        <div class="flag-overlay"></div>
+                                    </div>
+                                    <div class="faction-info">
+                                        <div class="faction-name">
+                                            <span class="name-icon">🏛️</span>
+                                            @faction.Name.ToUpper()
+                                        </div>
+                                        <div class="faction-tag @(faction.GetStringId().ToLower())">
+                                            @faction.GetStringId().ToUpper()
+                                        </div>
+                                        <div class="faction-description">
+                                            @faction.Description
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            }
+            else if (CurrentState == MenuState.Division)
+            {
+                <!-- DIVISION SELECTION -->
+                <div class="division-header">
+                    <button class="back-btn" onclick=@(() => CurrentState = MenuState.Faction)>
+                        <span>←</span> BACK TO FACTIONS
+                    </button>
+                    <div class="header-title">
+                        SELECT DIVISION FOR @(!string.IsNullOrEmpty(SelectedFactionStringId) && SelectedFactionStringId.Equals("us_army", StringComparison.OrdinalIgnoreCase) ? "US ARMY" : !string.IsNullOrEmpty(SelectedFactionStringId) && SelectedFactionStringId.Equals("germany", StringComparison.OrdinalIgnoreCase) ? "GERMANY" : "UNKNOWN")
+                    </div>
+                </div>
+
+                @if (!DivisionManager.AllDivisionsByStringId.Any())
+                {
+                    <div class="loading-state">
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text">Loading divisions...</div>
+                        <div class="loading-subtext">Preparing unit configurations</div>
+                    </div>
+                }
+                else
+                {
+                    var divisions = !string.IsNullOrEmpty(SelectedFactionStringId)
+                        ? DivisionManager.GetDivisionsByFaction(SelectedFactionStringId)
+                        : new List<DivisionDefinition>();
+
+                    @if (!divisions.Any())
+                    {
+                        <div class="empty-state">
+                            <div class="empty-icon">🚫</div>
+                            <div class="empty-title">No divisions available</div>
+                            <div class="empty-text">
+                                No divisions found for @(!string.IsNullOrEmpty(SelectedFactionStringId) && SelectedFactionStringId.Equals("us_army", StringComparison.OrdinalIgnoreCase) ? "US Army" : !string.IsNullOrEmpty(SelectedFactionStringId) && SelectedFactionStringId.Equals("germany", StringComparison.OrdinalIgnoreCase) ? "Germany" : "Unknown").
+                                Please check the faction configuration.
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="divisions-list">
+                            @foreach (var division in divisions)
+                            {
+                                <div class="division-card @(division.GetStringId().ToLower())-@(division.GetStringFactionId().ToLower())"
+                                     onclick=@(() => SelectDivision(division.GetStringId()))>
+                                    <div class="division-icon">@division.Icon</div>
+                                    <div class="division-details">
+                                        <div class="division-name">@division.Name</div>
+                                        <div class="division-desc">@division.Description</div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            }
+            else if (CurrentState == MenuState.Job)
+            {
+                <!-- JOB SELECTION -->
+                <div class="job-header">
+                    <button class="back-btn" onclick=@(() => CurrentState = MenuState.Division)>
+                        <span>←</span> BACK TO DIVISIONS
+                    </button>
+                    <div class="header-title">
+                        <span class="header-icon">👥</span>
+                        UNIT: @(!string.IsNullOrEmpty(SelectedFactionStringId) && SelectedFactionStringId.Equals("us_army", StringComparison.OrdinalIgnoreCase) ? "ALLIES" : !string.IsNullOrEmpty(SelectedFactionStringId) && SelectedFactionStringId.Equals("germany", StringComparison.OrdinalIgnoreCase) ? "AXIS" : "UNKNOWN") -
+                        @(!string.IsNullOrEmpty(SelectedDivisionStringId) && SelectedDivisionStringId.Equals("standard", StringComparison.OrdinalIgnoreCase) ? "STANDARD DIVISION" : "")
+                    </div>
+                </div>
+
+                @if (!JobManager.AllJobs.Any())
+                {
+                    <div class="loading-state">
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text">Loading jobs...</div>
+                        <div class="loading-subtext">Preparing roles and equipment</div>
+                    </div>
+                }
+                else
+                {
+                    var jobs = FilteredJobs;
+                    @if (!jobs.Any())
+                    {
+                        <div class="empty-state">
+                            <div class="empty-icon">💼</div>
+                            <div class="empty-title">No jobs available</div>
+                            <div class="empty-text">
+                                No jobs found for @(!string.IsNullOrEmpty(SelectedFactionStringId) && SelectedFactionStringId.Equals("us_army", StringComparison.OrdinalIgnoreCase) ? "US Army" : !string.IsNullOrEmpty(SelectedFactionStringId) && SelectedFactionStringId.Equals("germany", StringComparison.OrdinalIgnoreCase) ? "Germany" : "Unknown")
+                                @(!string.IsNullOrEmpty(SelectedDivisionStringId) && SelectedDivisionStringId.Equals("standard", StringComparison.OrdinalIgnoreCase) ? "Standard Division" : "").
+                                Please check the job configuration or configuration files.
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="jobs-list">
+                            @foreach (var job in jobs)
+                            {
+                                <div class="job-entry @(job.IsAvailable() ? "" : "locked")" onclick=@(() => JoinJob(job))>
+                                    <div class="job-header">
+                                        <div class="job-icon">@job.Icon</div>
+                                        <div class="job-info">
+                                            <div class="job-name">@job.Name</div>
+                                            <div class="job-category">
+                                                @job.Category
+                                            </div>
+                                        </div>
+                                        <div class="job-faction-indicator @(job.GetStringFactionId().ToLower())"></div>
+                                    </div>
+                                    <div class="job-body">
+                                        <div class="job-description">@job.Description</div>
+                                        <div class="job-details">
+                                            <div class="detail-item">
+                                                <div class="detail-label">ROLE</div>
+                                                <div class="detail-value">@GetJobRoleValue(job)</div>
+                                            </div>
+                                            <div class="detail-item">
+                                                <div class="detail-label">EQUIPMENT</div>
+                                                <div class="detail-value">@GetJobEquipmentValue(job)</div>
+                                            </div>
+                                            <div class="detail-item">
+                                                <div class="detail-label">HEALTH</div>
+                                                <div class="detail-value">@job.Health HP</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="job-footer">
+                                        <div class="job-status">
+                                            @if (job.IsAvailable())
+                                            {
+                                                <span class="status-dot status-available"></span>
+                                                <span class="status-available">AVAILABLE</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-dot status-full"></span>
+                                                <span class="status-full">FULL</span>
+                                            }
+                                        </div>
+                                        <div class="job-slots">
+                                            @($"{JobManager.GetPlayerCount(job)}/{ (job.MaxPlayers == -1 ? "∞" : job.MaxPlayers.ToString()) }")
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            }
+            else
+            {
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">Unknown menu state</div>
+                    <div class="loading-subtext">@CurrentState</div>
+                </div>
+            }
+        </div>
+    </div>
+</root>
+
+@code {
+    public enum MenuState { Faction, Division, Job }
+    public MenuState CurrentState = MenuState.Faction;
+
+    public FactionId SelectedFaction = FactionId.None;
+    public DivisionId SelectedDivision = DivisionId.None;
+
+    // String-based IDs for data-driven approach
+    public string SelectedFactionStringId = "";
+    public string SelectedDivisionStringId = "";
+
+    [Property] public bool IsOpen { get; set; } = true; // Open by default on spawn
+
+
+    private IEnumerable<JobDefinition> FilteredJobs
+    {
+        get
+        {
+            if (JobManager.AllJobs == null) return Enumerable.Empty<JobDefinition>();
+
+            var jobs = JobManager.AllJobs.Values;
+
+            // Only show jobs matching selected faction and division (using string IDs for new system)
+            return jobs.Where(j =>
+                (string.IsNullOrEmpty(SelectedFactionStringId) || j.GetStringFactionId().Equals(SelectedFactionStringId, StringComparison.OrdinalIgnoreCase)) &&
+                (string.IsNullOrEmpty(SelectedDivisionStringId) || j.GetStringDivisionId().Equals(SelectedDivisionStringId, StringComparison.OrdinalIgnoreCase)));
+        }
+    }
+
+    private string GetFactionFlagUrl(string factionStringId)
+    {
+        // In a real implementation, this would return actual flag image URLs
+        // For now, we'll use placeholder colors that will be styled via CSS
+        return factionStringId.ToLower() switch
+        {
+            "us_army" => "/images/flags/us-army.png",
+            "germany" => "/images/flags/germany.png",
+            _ => "/images/flags/unknown.png"
+        };
+    }
+
+    private string GetJobRoleValue(JobDefinition job)
+    {
+        return job.Category switch
+        {
+            "Infanterie" => "Infantry",
+            "Officier" => "Officer",
+            "Médecin" => "Medic",
+            "Ingénieur" => "Engineer",
+            "Soutien" => "Support",
+            _ => job.Category
+        };
+    }
+
+    private string GetJobEquipmentValue(JobDefinition job)
+    {
+        // Extract equipment info from description or use placeholder
+        return job.Description.Length > 20
+            ? job.Description.Substring(0, Math.Min(20, job.Description.Length)) + "..."
+            : job.Description;
+    }
+
+    private void SelectFaction(FactionId faction)
+    {
+        SelectedFaction = faction;
+        SelectedFactionStringId = faction.ToString(); // Also set string ID
+        SelectedDivision = DivisionId.None; // Reset division when changing faction
+        SelectedDivisionStringId = ""; // Reset division string ID
+        CurrentState = MenuState.Division;
+
+        // Log the faction selection for debugging
+        Log.Info($"[UI Debug] Faction selected: {FactionManager.GetFaction(faction)?.Name}");
+    }
+
+    private void SelectFaction(string factionStringId)
+    {
+        SelectedFactionStringId = factionStringId;
+        // Try to parse back to enum for backward compatibility
+        if (FactionManager.TryGetFactionId(factionStringId, out var factionId))
+            SelectedFaction = factionId;
+        else
+            SelectedFaction = FactionId.None;
+
+        SelectedDivision = DivisionId.None; // Reset division when changing faction
+        SelectedDivisionStringId = ""; // Reset division string ID
+        CurrentState = MenuState.Division;
+
+        // Log the faction selection for debugging
+        Log.Info($"[UI Debug] Faction selected: {FactionManager.GetFaction(factionStringId)?.Name}");
+    }
+
+    private void SelectDivision(DivisionId division)
+    {
+        SelectedDivision = division;
+        SelectedDivisionStringId = division.ToString(); // Also set string ID
+        CurrentState = MenuState.Job;
+
+        // Log the division selection for debugging
+        Log.Info($"[UI Debug] Division selected: {DivisionManager.GetDivision(division)?.Name}");
+    }
+
+    private void SelectDivision(string divisionStringId)
+    {
+        SelectedDivisionStringId = divisionStringId;
+        // Try to parse back to enum for backward compatibility
+        if (DivisionManager.TryGetDivisionId(divisionStringId, out var divisionId))
+            SelectedDivision = divisionId;
+        else
+            SelectedDivision = DivisionId.None;
+
+        CurrentState = MenuState.Job;
+
+        // Log the division selection for debugging
+        Log.Info($"[UI Debug] Division selected: {DivisionManager.GetDivision(divisionStringId)?.Name}");
+    }
+
+    private void JoinJob(JobDefinition job)
+    {
+        if (!job.IsAvailable()) return;
+
+        // Log the job selection for debugging
+        Log.Info($"[UI Debug] Job selected: {job.Name} (ID: {job.Id}), " +
+                $"Faction: {FactionManager.GetFaction(job.GetStringFactionId())?.Name}, " +
+                $"Division: {DivisionManager.GetDivision(job.GetStringDivisionId())?.Name}");
+
+        // Request the job with the job's required faction and division
+        // This will automatically assign the correct faction and division for the job
+        JobManager.RequestJobWithSelection(job.GetStringFactionId(), job.GetStringDivisionId(), job.Id);
+        IsOpen = false;
+        // Mouse visibility is handled automatically by the UI system in modern s&box
+        // No need to manually set Mouse.Visible
+    }
+
+    protected override void OnUpdate()
+    {
+    }
+
+    protected override int BuildHash()
+    {
+        // Combine values in groups to stay within the 8-argument limit of System.HashCode.Combine
+        int hash1 = System.HashCode.Combine(IsOpen, CurrentState, SelectedFaction, SelectedDivision);
+        int hash2 = System.HashCode.Combine(SelectedFactionStringId, SelectedDivisionStringId);
+        int hash3 = System.HashCode.Combine(JobManager.AllJobs?.Count ?? 0, FactionManager.AllFactionsByStringId?.Count ?? 0);
+        int hash4 = System.HashCode.Combine(DivisionManager.AllDivisionsByStringId?.Count ?? 0);
+        return System.HashCode.Combine(hash1, hash2, hash3, hash4);
+    }
+}

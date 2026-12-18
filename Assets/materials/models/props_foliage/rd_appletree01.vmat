@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_foliage\rd_appletree01_color.tga"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\props_foliage\rd_appletree01_trans.tga"
+}

@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\propper\rp_coutances_vrp\metal\metalgrate001a_trans.tga"
+}

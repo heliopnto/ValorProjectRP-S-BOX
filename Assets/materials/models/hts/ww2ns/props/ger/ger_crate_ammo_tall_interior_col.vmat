@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\hts\ww2ns\props\ger\ger_crate_ammo_tall_interior_col_color.tga"
+	"TextureNormal"		"materials\models\hts\ww2ns\props\ger\ger_crate_ammo_tall_interior_col_normal.tga"
+}

@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_vehicles\american\waco_01_outside_color.tga"
+	"TextureNormal"		"materials\models\props_vehicles\american\waco_01_outside_normal.tga"
+	"TextureAmbientOcclusion"		"materials\models\props_vehicles\american\waco_01_outside_ao.tga"
+	"g_flAmbientOcclusionDirectSpecular"		"0.000000"
+}

@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_interior\s_castle_sign02_color.tga"
+	"TextureNormal"		"materials\models\props_interior\s_castle_sign02_normal.tga"
+}

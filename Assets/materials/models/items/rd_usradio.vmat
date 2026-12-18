@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\items\rd_usradio_color.tga"
+	"TextureNormal"		"materials\models\items\rd_usradio_normal.tga"
+}

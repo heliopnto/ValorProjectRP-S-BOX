@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_supplies\german\r_crate_pak50mm_color.tga"
+	"TextureNormal"		"materials\models\props_supplies\german\r_crate_pak50mm_normal.tga"
+}

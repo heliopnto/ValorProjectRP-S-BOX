@@ -1,0 +1,16 @@
+{
+  "id": "us_bazooka",
+  "name": "M1A1 Bazooka",
+  "description": "Lance-roquettes antichar portable, calibre 60mm",
+  "category": "Primary",
+  "model": "models/weapons/us/bazooka.vmdl",
+  "icon": "🚀",
+  "colorHex": "#4A5D4E",
+  "damage": 200,
+  "fireRate": 10.0,
+  "magazineSize": 1,
+  "maxAmmo": 3,
+  "reloadTime": 5.0,
+  "weight": 6.0,
+  "className": "weapon_bazooka"
+}

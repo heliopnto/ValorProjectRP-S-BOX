@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"F_TRANSLUCENT"		"1"
+	"TextureTranslucency"		"materials\models\propper\ctg_stemariedumont_vrp\nature\ah_ivy_2_trans.tga"
+}

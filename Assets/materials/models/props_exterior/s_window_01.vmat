@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_exterior\s_window_01_color.tga"
+	"TextureNormal"		"materials\models\props_exterior\s_window_01_normal.tga"
+}

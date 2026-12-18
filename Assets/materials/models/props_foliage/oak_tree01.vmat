@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_foliage\oak_tree01_color.tga"
+	"g_vColorTint"		"[1.0 1.0 1.0 0.0]"
+}

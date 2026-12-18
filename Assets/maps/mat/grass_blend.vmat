@@ -1,0 +1,46 @@
+// THIS FILE IS AUTO-GENERATED
+
+Layer0
+{
+	shader "shaders/blendable.shader"
+
+	//---- Number Of Blendable Layers ----
+	F_MULTIBLEND 2 // 3 Layers
+
+	//---- Fog ----
+	g_bFogEnabled "1"
+
+	//---- Material A ----
+	g_flTintColorA "[1.000000 1.000000 1.000000 0.000000]"
+	TextureAmbientOcclusionA "maps/mat/patchy-meadow1-unity/patchy-meadow1-unity/patchy-meadow1_ao.png"
+	TextureBlendMaskA "materials/default/default_blend.tga"
+	TextureColorA "maps/mat/patchy-meadow1-unity/patchy-meadow1-unity/patchy-meadow1_albedo.png"
+	TextureMetalnessA "maps/mat/patchy-meadow1-unity/patchy-meadow1-unity/patchy-meadow1_metallic.psd"
+	TextureNormalA "maps/mat/patchy-meadow1-unity/patchy-meadow1-unity/patchy-meadow1_normal-ogl.png"
+	TextureRoughnessA "materials/default/default_rough.tga"
+	TextureTintMaskA "materials/default/default.tga"
+
+	//---- Material B ----
+	g_flBlendSoftnessB "0.500"
+	g_flTintColorB "[1.000000 1.000000 1.000000 0.000000]"
+	g_vTexCoordScale2 "[1.000 1.000]"
+	TextureAmbientOcclusionB "materials/default/default_ao.tga"
+	TextureBlendMaskB "materials/default/default_blend.tga"
+	TextureColorB "maps/mat/sandydrysoil-unity/sandydrysoil-albedo2b.png"
+	TextureMetalnessB "maps/mat/sandydrysoil-unity/sandydrysoil-metalness.psd"
+	TextureNormalB "maps/mat/sandydrysoil-unity/sandydrysoil-normal.png"
+	TextureRoughnessB "materials/default/default_rough.tga"
+	TextureTintMaskB "materials/default/default.tga"
+
+	//---- Material C ----
+	g_flBlendSoftnessC "0.500"
+	g_flTintColorC "[1.000000 1.000000 1.000000 0.000000]"
+	g_vTexCoordScale3 "[1.000 1.000]"
+	TextureAmbientOcclusionC "maps/mat/gravel-unity/gravel-unity/gravel_ao.png"
+	TextureBlendMaskC "materials/default/default_blend.tga"
+	TextureColorC "maps/mat/gravel-unity/gravel-unity/gravel_albedo.png"
+	TextureMetalnessC "maps/mat/gravel-unity/gravel-unity/gravel_metallic.psd"
+	TextureNormalC "maps/mat/gravel-unity/gravel-unity/gravel_normal-ogl.png"
+	TextureRoughnessC "materials/default/default_rough.tga"
+	TextureTintMaskC "materials/default/default.tga"
+}

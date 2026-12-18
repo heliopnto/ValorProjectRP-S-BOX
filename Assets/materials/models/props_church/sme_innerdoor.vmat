@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_church\sme_innerdoor_color.tga"
+	"TextureNormal"		"materials\models\props_church\sme_innerdoor_normal.tga"
+}

@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_church\sme_church_bellframe_color.tga"
+	"TextureNormal"		"materials\models\props_church\sme_church_bellframe_normal.tga"
+}

@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_foliage\rd_ashbark_color.tga"
+	"TextureNormal"		"materials\models\props_foliage\rd_ashbark_normal.tga"
+}

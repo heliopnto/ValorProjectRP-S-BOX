@@ -1,0 +1,16 @@
+{
+  "id": "us_thompson",
+  "name": "Thompson M1A1",
+  "description": "Pistolet-mitrailleur américain, calibre .45 ACP",
+  "category": "Primary",
+  "model": "models/weapons/us/thompson.vmdl",
+  "icon": "🔫",
+  "colorHex": "#4A5D4E",
+  "damage": 30,
+  "fireRate": 700.0,
+  "magazineSize": 30,
+  "maxAmmo": 150,
+  "reloadTime": 2.8,
+  "weight": 4.9,
+  "className": "weapon_thompson"
+}

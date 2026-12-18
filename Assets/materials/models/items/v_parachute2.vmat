@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\items\v_parachute2_color.tga"
+	"TextureNormal"		"materials\models\items\v_parachute2_normal.tga"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\items\v_parachute2_trans.tga"
+}

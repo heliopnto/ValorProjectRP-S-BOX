@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\hts\ww2ns\props\hur\hur_tent_lrg_02_dirty_noleaves_col_color.tga"
+	"TextureNormal"		"materials\models\hts\ww2ns\props\hur\hur_tent_lrg_02_dirty_noleaves_col_normal.tga"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\hts\ww2ns\props\hur\hur_tent_lrg_02_dirty_noleaves_col_trans.tga"
+}

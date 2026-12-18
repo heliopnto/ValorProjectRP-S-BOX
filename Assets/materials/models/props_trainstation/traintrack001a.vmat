@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_trainstation\traintrack001a_color.tga"
+	"TextureAmbientOcclusion"		"materials\models\props_trainstation\traintrack001a_ao.tga"
+	"g_flAmbientOcclusionDirectSpecular"		"0.000000"
+	"F_ALPHA_TEST"		"1"
+	"TextureTranslucency"		"materials\models\props_trainstation\traintrack001a_trans.tga"
+}

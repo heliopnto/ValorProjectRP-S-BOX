@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader"		"vr_complex.shader"
+	"TextureColor"		"materials\models\props_forest\sawmill_logs_color.tga"
+	"F_SPECULAR"		"1"
+	"TextureRoughness"		"[0.4148042155515891 0.4148042155515891 0.4148042155515891 0.000]"
+}
