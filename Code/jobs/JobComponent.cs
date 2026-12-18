@@ -21,7 +21,7 @@ namespace Valorprojectrp_ww2.Jobs
         private List<int> _currentWeaponNetworkIds { get; set; } = new();
 
         private JobDefinition _currentJob;
-        private readonly List<Entity> _currentWeapons = new();
+        private readonly List<Sandbox.Entity> _currentWeapons = new();
 
         public JobDefinition CurrentJob => _currentJob;
         public Color JobColor => Color.Parse(JobColorHex) ?? Color.Gray;
@@ -107,12 +107,12 @@ namespace Valorprojectrp_ww2.Jobs
                 var className = weaponDef.GetWeaponClassName();
 
                 // Spawn the weapon entity using s&box standard approach
-                var weapon = TypeLibrary.Create<Entity>(className);
+                var weapon = TypeLibrary.Create<Sandbox.Entity>(className);
 
                 if (weapon == null)
                 {
                     // Try to create without TypeLibrary (direct spawn)
-                    weapon = new Entity();
+                    weapon = new Sandbox.Entity();
                     weapon.SetModel(weaponDef.Model);
                     weapon.NetworkSpawn();
                 }
@@ -184,6 +184,6 @@ namespace Valorprojectrp_ww2.Jobs
         /// <summary>
         /// Gets the current weapons for external systems (e.g., UI, save systems)
         /// </summary>
-        public IReadOnlyList<Entity> GetCurrentWeapons() => _currentWeapons.AsReadOnly();
+        public IReadOnlyList<Sandbox.Entity> GetCurrentWeapons() => _currentWeapons.AsReadOnly();
     }
 }
