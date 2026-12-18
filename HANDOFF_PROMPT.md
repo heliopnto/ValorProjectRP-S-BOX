@@ -2,60 +2,55 @@
 
 ## Contexte
 Projet WW2RP (s&box addon) - Framework WW2 Roleplay
-Dossier: `C:\Users\craft\Documents\s&box projects\valorprojectrp_ww2`
+Dossier: `C:\Users\craft\Documents\S&box Projects\valorprojectrp_ww2`
 Remote Git: `https://github.com/heliopnto/ValorProjectRP-S-BOX.git` (branche main)
 
-## État actuel
+## État actuel - BUILD RÉUSSI ✅
 - ✅ Phase 1 TERMINÉE : Jobs manquants créés (4), SpawnManager corrigé (stringId), JobManager mis à jour
 - ✅ Phase 2 PARTIE 1 TERMINÉE : Système d'armes complet
   - Code/Weapons/WeaponDefinition.cs + WeaponManager.cs
   - 12+ armes WW2 en JSON (Data/Configs/Weapons/)
   - 6 jobs mis à jour avec loadouts d'armes (Data/Configs/Jobs/*.json)
   - JobComponent.cs intègre ApplyJobWeapons() / GiveWeapon() / RemoveCurrentWeapons()
-- ⚠️ **Build en cours d'erreurs** : CS0246 sur `Entity` dans JobComponent.cs (lignes 24, 110, 115, 187)
+- ✅ **MIGRATION Entity → GameObject EFFECTUÉE** (commit 1b2dc93)
+  - Fichier: `Code/jobs/JobComponent.cs`
+  - Remplace l'ancienne API `Sandbox.Entity` par l'API moderne `GameObject` de s&box
 
-## Corrections déjà appliquées (session précédente)
+## Corrections appliquées (dernière session)
 
-### Problème principal : Conflit de namespace
-Le `<RootNamespace>Sandbox</RootNamespace>` dans le csproj causait des conflits avec le namespace `Sandbox` de s&box.
+### Migration API s&box : Entity → GameObject
+**Problème** : s&box a renommé `Entity` en `GameObject` dans le système Scene/Component moderne.
+**Erreurs corrigées** : CS0234 (Entity introuvable) + CS1061 (méthodes manquantes sur GameObject)
 
 ### Fichiers modifiés
-1. **Code/valorprojectrp_ww2.csproj** - RootNamespace: `Sandbox` → `Valorprojectrp_ww2`
-2. **Code/jobs/JobComponent.cs** - `namespace Valorprojectrp_ww2.Jobs`, `using Sandbox;`, **`Sandbox.Entity` pleinement qualifié**
-3. **Code/MyComponent.cs** - `namespace Valorprojectrp_ww2`, `using Sandbox;`
-4. **Code/Debug/TestFactionRPC.cs** - `namespace Valorprojectrp_ww2.Debug`, `using Valorprojectrp_ww2.Jobs;`
-5. **Code/jobs/JobDefinition.cs** - `namespace Valorprojectrp_ww2.Jobs`
-6. **Code/jobs/JobNetworking.cs** - `namespace Valorprojectrp_ww2.Jobs`
-7. **Code/Player/PlayerSelectionRpc.cs** - `using Valorprojectrp_ww2.Jobs;`
-8. **Code/UI/MainMenu.razor** - `@using Valorprojectrp_ww2.Jobs;`
-9. **Code/UI/Hud.razor** - `@using Valorprojectrp_ww2.Jobs;`
+1. **Code/jobs/JobComponent.cs** - Migration complète vers GameObject API
 
-### Types concernés
-- `Entity` → **utiliser `Sandbox.Entity`** (qualifié) pour éviter problèmes de build s&box
-- `JobComponent` → dans namespace `Valorprojectrp_ww2.Jobs`
-- `GetPlayerGameObject` (extension method) → dans `Valorprojectrp_ww2.Jobs` (JobDefinition.cs)
+### Changements clés dans JobComponent.cs
+| Ancienne API (obsolète) | Nouvelle API (s&box Scene) |
+|-------------------------|----------------------------|
+| `Sandbox.Entity` | `GameObject` |
+| `weapon.SetModel(model)` | `weapon.Components.GetOrCreate<ModelRenderer>().Model = Model.Load(model)` |
+| `weapon.NetworkSpawn()` | Automatique pour GameObjects dans la scène |
+| `weapon.Network.IsValid()` | `weapon.Network.Active` (propriété) |
+| `weapon.NetworkIdent` / `weapon.Network.Id` | `weapon.Id` (Guid) |
+| `weapon.Delete()` | `weapon.Destroy()` |
+| `_currentWeaponNetworkIds: List<int>` | `_currentWeaponNetworkIds: List<Guid>` |
 
-## Erreurs actuelles (à résoudre)
-```
-Compiler CS0246 The type or namespace name 'Entity' could not be found
-```
-Fichier: `Code/jobs/JobComponent.cs` lignes ~24, 110, 115, 187
-Le code utilise déjà `Sandbox.Entity` mais s&box ne le résout pas.
+### Principes API s&box moderne (IMPORTANT pour les futures sessions)
+- **Ne jamais inventer d'anciennes APIs Source/Entity** (NetworkIdent, Entity, Client)
+- **Utiliser uniquement le système Scene/GameObject/Component actuel de s&box** :
+  - `GameObject.Id` (Guid) = identifiant réseau unique synchronisé
+  - `GameObject.Network.Active` = vérifie si l'objet est réseau
+  - `GameObject.NetworkMode` = mode réseau (Never, etc.)
+  - `GameObject.Destroy()` = suppression
+  - Modèles via composant `ModelRenderer` / `SkinnedModelRenderer`
+- **Documentation officielle** : https://wiki.sbox.dev/ + s&box Discord #dev-chat
+- **Source de vérité** : s&box editor → Help → API Reference, ou décompiler les assemblies dans `bin/managed/`
 
-## Actions à tenter (dans l'ordre)
-1. **Redémarrer s&box complètement** (fermer/ouvrir)
-2. **Nettoyer le cache build** :
-   ```bash
-   cd "C:\Users\craft\Documents\s&box projects\valorprojectrp_ww2"
-   rm -rf .vs bin obj
-   ```
-3. **Vérifier les références csproj** - Entity est dans Sandbox.Engine.dll (déjà référencé)
-4. **Tester avec `global::Sandbox.Entity`** si `Sandbox.Entity` ne marche pas
-5. **Vérifier Assembly.cs** - a `global using Sandbox;` qui devrait marcher
-
-## Prochaines étapes (après build OK)
+## Prochaines étapes
 1. Phase 2 Suite : VIP System (IsVipConnection), Rank System, HUD complet
 2. Tester en jeu : MainMenu → CharacterMenu → JobMenu avec armes
+3. Valider le networking des armes (synchro IDs via `_currentWeaponNetworkIds`)
 
 ## Commandes utiles
 - Lancer s&box → Addons → valorprojectrp_ww2
@@ -76,7 +71,7 @@ Valorprojectrp_ww2
 
 ## Git - pour continuer
 ```bash
-cd "C:\Users\craft\Documents\s&box projects\valorprojectrp_ww2"
+cd "C:\Users\craft\Documents\S&box Projects\valorprojectrp_ww2"
 git status
 git pull origin main  # si besoin
 # ... travailler ...
@@ -87,4 +82,6 @@ git push origin main
 
 ---
 
-**IMPORTANT** : Si le build échoue encore, le problème est probablement que s&box ne résout pas `Sandbox.Entity` malgré le `using Sandbox;`. Essayer `global::Sandbox.Entity` ou vérifier que Sandbox.Engine.dll est bien chargé dans l'output build.
+**DERNIER COMMIT** : `1b2dc93` - "Fix: Replace deprecated Sandbox.Entity API with modern GameObject API"
+**TRAVAILLER DEPUIS** : `C:\Users\craft\Documents\S&box Projects\valorprojectrp_ww2`
+**SI CLEAR** : Relire ce fichier + docs s&box (wiki.sbox.dev) pour retrouver le contexte API
