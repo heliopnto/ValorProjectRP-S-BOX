@@ -19,7 +19,7 @@ Le `<RootNamespace>Sandbox</RootNamespace>` dans le csproj causait des conflits 
 
 ### Fichiers modifiés
 1. **Code/valorprojectrp_ww2.csproj** - RootNamespace changé de `Sandbox` → `Valorprojectrp_ww2`
-2. **Code/jobs/JobComponent.cs** - Ajout `namespace Valorprojectrp_ww2.Jobs`, `using Sandbox;`, suppression préfixes `Sandbox.`
+2. **Code/jobs/JobComponent.cs** - Ajout `namespace Valorprojectrp_ww2.Jobs`, `using Sandbox;`, suppression préfixes `Sandbox.`, **utilisation de `Sandbox.Entity` pleinement qualifié**
 3. **Code/MyComponent.cs** - Ajout `namespace Valorprojectrp_ww2`, `using Sandbox;`
 4. **Code/Debug/TestFactionRPC.cs** - Ajout `namespace Valorprojectrp_ww2.Debug`, `using Valorprojectrp_ww2.Jobs;`
 5. **Code/jobs/JobDefinition.cs** - Ajout `namespace Valorprojectrp_ww2.Jobs`
@@ -30,7 +30,7 @@ Le `<RootNamespace>Sandbox</RootNamespace>` dans le csproj causait des conflits 
 10. **Code/UI/Hud.razor** - Ajout `@using Valorprojectrp_ww2.Jobs;`
 
 ### Types concernés
-- `Entity` → accessible via `using Sandbox;`
+- `Entity` → utiliser `Sandbox.Entity` (qualifié) pour éviter problèmes de build s&box
 - `JobComponent` → dans namespace `Valorprojectrp_ww2.Jobs`
 - `GetPlayerGameObject` (extension method) → dans `Valorprojectrp_ww2.Jobs` (JobDefinition.cs)
 
@@ -42,6 +42,7 @@ Le `<RootNamespace>Sandbox</RootNamespace>` dans le csproj causait des conflits 
 ## Commandes utiles
 - `dotnet build` (dans s&box) / Lancer s&box → Addons → valorprojectrp_ww2
 - Console s&box : `debug_factions`, `debug_jobs`, `debug_spawns`, `debug_validate`, `debug_local`
+- **Si build échoue** : Supprimer dossiers `.vs`, `bin`, `obj` dans le projet puis relancer s&box
 
 ## Structure des namespaces
 ```
