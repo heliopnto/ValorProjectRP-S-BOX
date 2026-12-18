@@ -13,6 +13,7 @@ namespace Valorprojectrp_ww2.Core
         protected override void OnAwake()
         {
             JobManager.Initialize();
+            VipManager.Initialize();
             Log.Info("WW2RP GameMode started");
         }
 

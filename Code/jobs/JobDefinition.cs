@@ -143,12 +143,29 @@ public static class ConnectionExtensions
         return connection.IsHost;
     }
 
-    // Check si c'est un VIP (à implémenter selon ton système)
+    // Check si c'est un VIP (utilise VipManager)
     public static bool IsVipConnection(this Connection connection)
     {
-        // TODO: Implémente ton système VIP ici
-        // Exemple: return connection.SteamId est dans une liste VIP
-        return false;
+        if (connection == null) return false;
+        return VipManager.IsVip(connection.SteamId.ToString());
+    }
+
+    /// <summary>
+    /// Gets the VIP rank for this connection
+    /// </summary>
+    public static string GetVipRank(this Connection connection)
+    {
+        if (connection == null) return "None";
+        return VipManager.GetVipRank(connection.SteamId.ToString());
+    }
+
+    /// <summary>
+    /// Checks if this connection has a specific VIP rank or higher
+    /// </summary>
+    public static bool HasVipRank(this Connection connection, string requiredRank)
+    {
+        if (connection == null) return false;
+        return VipManager.HasVipRank(connection.SteamId.ToString(), requiredRank);
     }
 
     // Récupère le GameObject du joueur via PlayerState

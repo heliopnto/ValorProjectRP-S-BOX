@@ -103,11 +103,45 @@
         border-radius: 999px;
         cursor: pointer;
         font-size: 0.9rem;
+        transition: all 0.2s ease;
+    }
+    .chip:hover {
+        transform: scale(1.05);
     }
     .chip-selected {
         background: #007bff;
         color: white;
         border-color: #007bff;
+    }
+
+    /* Rank display styling */
+    .rank-display {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-weight: 600;
+    }
+    .rank-icon {
+        font-size: 1.1em;
+    }
+
+    /* VIP indicator in character list */
+    .vip-indicator-small {
+        color: #FFD700;
+        font-size: 1.2rem;
+        margin-left: 0.5rem;
+        text-shadow: 0 0 4px #FFD700;
+        animation: vip-pulse 2s infinite;
+    }
+
+    @@keyframes vip-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+    }
+
+    /* Rank chips in modal */
+    .chip-row .chip[style*="background"] {
+        font-weight: 600;
     }
 </style>
 
@@ -151,10 +185,24 @@
                 <div class="characters-list">
                     @foreach (var character in _characters)
                     {
+                        var rankDef = RankManager.GetRank(character.RankStringId);
+                        var rankName = rankDef?.Name ?? character.RankStringId.ToUpper();
+                        var rankShort = rankDef?.ShortName ?? character.RankStringId.ToUpper();
+                        var rankColor = rankDef?.ColorHex ?? "#808080";
+                        var rankIcon = rankDef?.Icon ?? "🎖️";
+
+                        // Check VIP status for current player (all chars belong to current player)
+                        var isCurrentPlayerVip = Connection.Local?.IsVipConnection() ?? false;
+                        var currentPlayerVipRank = Connection.Local?.GetVipRank() ?? "None";
+
                         <div class="character-card" onclick="@(() => SelectCharacter(character))">
                             <div class="character-info">
                                 <div class="character-name">
                                     @character.FullName
+                                    @if (isCurrentPlayerVip)
+                                    {
+                                        <span class="vip-indicator-small" title="VIP: @currentPlayerVipRank">★</span>
+                                    }
                                 </div>
                                 <div class="character-details">
                                     <div class="detail-row">
@@ -167,7 +215,10 @@
                                     </div>
                                     <div class="detail-row">
                                         <span class="detail-label">Rank:</span>
-                                        <span class="detail-value">@character.RankStringId.ToUpper()</span>
+                                        <span class="detail-value rank-display" style="color: @rankColor;">
+                                            <span class="rank-icon">@rankIcon</span>
+                                            @rankName (@rankShort)
+                                        </span>
                                     </div>
                                     @if (!string.IsNullOrWhiteSpace(character.Description))
                                     {
@@ -265,7 +316,27 @@
             </div>
             <div class="form-group">
                 <label>Rank:</label>
-                <input type="text" value:bind="@_currentCharacter.RankStringId" class="form-input" placeholder="e.g., private, pfc, corporal" />
+                @if (_availableRanks.Any())
+                {
+                    <div class="chip-row">
+                        @foreach (var rank in _availableRanks)
+                        {
+                            <div class="chip @(_currentCharacter.RankStringId == rank.Id ? "chip-selected" : "")"
+                                 onclick="@(() => SelectRank(rank.Id))"
+                                 style="border-color: @rank.Color; color: @(_currentCharacter.RankStringId == rank.Id ? "white" : rank.Color); background: @(_currentCharacter.RankStringId == rank.Id ? rank.Color : "transparent");"
+                                 title="@rank.Name (@rank.ShortName) - @rank.Category">
+                                @rank.ShortName
+                            </div>
+                        }
+                    </div>
+                    <div class="rank-info" style="font-size: 0.8rem; color: #666; margin-top: 0.5rem;">
+                        Current: @(_availableRanks.FirstOrDefault(r => r.Id == _currentCharacter.RankStringId)?.Name ?? _currentCharacter.RankStringId)
+                    </div>
+                }
+                else
+                {
+                    <input type="text" value:bind="@_currentCharacter.RankStringId" class="form-input" placeholder="Select a faction first" />
+                }
             </div>
             <div class="form-group">
                 <label>Job ID (auto-generated):</label>
@@ -296,6 +367,7 @@
     private List<DivisionDefinition> _divisions = new();
     private List<DivisionDefinition> _filteredDivisions = new();
     private readonly string[] _sexOptions = new[] { "Male", "Female", "Other" };
+    private List<RankDefinition> _availableRanks = new();
 
     // String-backed wrappers for numeric fields, since text binding works on strings.
     private string _ageRPText
@@ -353,6 +425,20 @@
     }
 
     // --------------------------------------------------------------
+    // Load available ranks for the selected faction
+    // --------------------------------------------------------------
+    private void LoadRanksForFaction(string factionId)
+    {
+        if (string.IsNullOrEmpty(factionId))
+        {
+            _availableRanks = new List<RankDefinition>();
+            return;
+        }
+
+        _availableRanks = RankManager.GetRanksForFaction(factionId);
+    }
+
+    // --------------------------------------------------------------
     // UI actions for character selection
     // --------------------------------------------------------------
     private void SelectCharacter(CharacterData character)
@@ -388,6 +474,7 @@
         };
         // Initialize filtered divisions based on default (empty) faction
         _filteredDivisions = new List<DivisionDefinition>();
+        _availableRanks = new List<RankDefinition>();
         // Update JobId based on initial values
         _currentCharacter.UpdateJobId();
         _modalMode = "create";
@@ -420,10 +507,14 @@
             _filteredDivisions = _divisions
                 .Where(d => d.GetStringFactionId().Equals(_currentCharacter.FactionStringId, StringComparison.OrdinalIgnoreCase))
                 .ToList();
+
+            // Load ranks for this faction
+            LoadRanksForFaction(_currentCharacter.FactionStringId);
         }
         else
         {
             _filteredDivisions = new List<DivisionDefinition>();
+            _availableRanks = new List<RankDefinition>();
         }
         // Ensure JobId is consistent with faction/division/rank
         _currentCharacter.UpdateJobId();
@@ -486,6 +577,14 @@
         // Reset division selection when faction changes
         _currentCharacter.DivisionStringId = "";
         _currentCharacter.UpdateJobId(); // Update JobId when faction changes
+
+        // Load ranks for this faction
+        LoadRanksForFaction(factionId);
+
+        // Set default rank for the faction
+        _currentCharacter.RankStringId = RankManager.GetDefaultRank(factionId);
+        _currentCharacter.UpdateJobId();
+
         StateHasChanged();
     }
 
@@ -494,6 +593,14 @@
     {
         _currentCharacter.DivisionStringId = divisionId;
         _currentCharacter.UpdateJobId(); // Update JobId when division changes
+        StateHasChanged();
+    }
+
+    // Called when a rank chip is clicked
+    private void SelectRank(string rankId)
+    {
+        _currentCharacter.RankStringId = rankId;
+        _currentCharacter.UpdateJobId(); // Update JobId when rank changes
         StateHasChanged();
     }
 

@@ -285,6 +285,7 @@ namespace Valorprojectrp_ww2.Jobs
     {
         if (_jobs.Count > 0) return;
 
+        // US Army Jobs
         RegisterJob(new JobDefinition
         {
             Id = "us_rifleman",
@@ -297,10 +298,83 @@ namespace Valorprojectrp_ww2.Jobs
             Model = "models/citizen/citizen.vmdl",
             Icon = "🪖",
             MaxPlayers = 15,
-            Health = 100f
+            Health = 100f,
+            Weapons = new List<string> { "m1_garand" }
         });
 
-        // Example German rifleman
+        RegisterJob(new JobDefinition
+        {
+            Id = "us_medic",
+            Name = "Médecin US",
+            Description = "Soigne les alliés sur le champ de bataille.",
+            FactionId = FactionId.UsArmy,
+            DivisionId = DivisionId.Standard,
+            Category = "Médecin",
+            ColorHex = "#FFFFFF",
+            Model = "models/citizen/citizen.vmdl",
+            Icon = "⚕️",
+            MaxPlayers = 4,
+            Health = 100f,
+            Weapons = new List<string> { "m1911" }
+        });
+
+        RegisterJob(new JobDefinition
+        {
+            Id = "us_officer",
+            Name = "Officier US",
+            Description = "Commande une section, coordonnées les assauts.",
+            FactionId = FactionId.UsArmy,
+            DivisionId = DivisionId.Standard,
+            Category = "Officier",
+            ColorHex = "#1A3C5E",
+            Model = "models/citizen/citizen.vmdl",
+            Icon = "🎖️",
+            MaxPlayers = 2,
+            Health = 120f,
+            Weapons = new List<string> { "m1_carbine", "m1911" },
+            CanBuildInPublic = true
+        });
+
+        // VIP-only US Job
+        RegisterJob(new JobDefinition
+        {
+            Id = "us_sniper",
+            Name = "Sniper US (VIP)",
+            Description = "Élimine les cibles à longue distance. Réservé aux VIP.",
+            FactionId = FactionId.UsArmy,
+            DivisionId = DivisionId.Standard,
+            Category = "Infanterie",
+            ColorHex = "#2D4A2D",
+            Model = "models/citizen/citizen.vmdl",
+            Icon = "🎯",
+            MaxPlayers = 2,
+            Health = 100f,
+            Weapons = new List<string> { "springfield_m1903", "m1911" },
+            VipOnly = true
+        });
+
+        // Admin-only US Job
+        RegisterJob(new JobDefinition
+        {
+            Id = "us_commander",
+            Name = "Commandant US (ADMIN)",
+            Description = "Accès à toutes les armes et commandes admin. Réservé aux admins.",
+            FactionId = FactionId.UsArmy,
+            DivisionId = DivisionId.Standard,
+            Category = "Officier",
+            ColorHex = "#000000",
+            Model = "models/citizen/citizen.vmdl",
+            Icon = "⚡",
+            MaxPlayers = 1,
+            Health = 200f,
+            Weapons = new List<string> { "m1_garand", "m1_carbine", "m1911", "thompson", "bar", "springfield_m1903" },
+            AdminOnly = true,
+            CanArrest = true,
+            CanDemote = true,
+            CanBuildInPublic = true
+        });
+
+        // Germany Jobs
         RegisterJob(new JobDefinition
         {
             Id = "germany_rifleman",
@@ -313,10 +387,83 @@ namespace Valorprojectrp_ww2.Jobs
             Model = "models/citizen/citizen.vmdl",
             Icon = "🪖",
             MaxPlayers = 15,
-            Health = 100f
+            Health = 100f,
+            Weapons = new List<string> { "kar98k" }
         });
 
-        Log.Info("Jobs par défaut WW2 créés !");
+        RegisterJob(new JobDefinition
+        {
+            Id = "germany_medic",
+            Name = "Médecin Allemand",
+            Description = "Soigne les alliés sur le champ de bataille.",
+            FactionId = FactionId.Germany,
+            DivisionId = DivisionId.Standard,
+            Category = "Médecin",
+            ColorHex = "#FFFFFF",
+            Model = "models/citizen/citizen.vmdl",
+            Icon = "⚕️",
+            MaxPlayers = 4,
+            Health = 100f,
+            Weapons = new List<string> { "luger_p08" }
+        });
+
+        RegisterJob(new JobDefinition
+        {
+            Id = "germany_officer",
+            Name = "Offizier Allemand",
+            Description = "Commande une section, coordonnées les assauts.",
+            FactionId = FactionId.Germany,
+            DivisionId = DivisionId.Standard,
+            Category = "Officier",
+            ColorHex = "#4B0000",
+            Model = "models/citizen/citizen.vmdl",
+            Icon = "🎖️",
+            MaxPlayers = 2,
+            Health = 120f,
+            Weapons = new List<string> { "mp40", "luger_p08" },
+            CanBuildInPublic = true
+        });
+
+        // VIP-only Germany Job
+        RegisterJob(new JobDefinition
+        {
+            Id = "germany_sniper",
+            Name = "Scharfschütze (VIP)",
+            Description = "Élimine les cibles à longue distance. Réservé aux VIP.",
+            FactionId = FactionId.Germany,
+            DivisionId = DivisionId.Standard,
+            Category = "Infanterie",
+            ColorHex = "#3D2D2D",
+            Model = "models/citizen/citizen.vmdl",
+            Icon = "🎯",
+            MaxPlayers = 2,
+            Health = 100f,
+            Weapons = new List<string> { "kar98k_scope", "luger_p08" },
+            VipOnly = true
+        });
+
+        // Admin-only Germany Job
+        RegisterJob(new JobDefinition
+        {
+            Id = "germany_commander",
+            Name = "Kommandant (ADMIN)",
+            Description = "Accès à toutes les armes et commandes admin. Réservé aux admins.",
+            FactionId = FactionId.Germany,
+            DivisionId = DivisionId.Standard,
+            Category = "Officier",
+            ColorHex = "#000000",
+            Model = "models/citizen/citizen.vmdl",
+            Icon = "⚡",
+            MaxPlayers = 1,
+            Health = 200f,
+            Weapons = new List<string> { "kar98k", "mp40", "luger_p08", "stg44", "mg42", "kar98k_scope" },
+            AdminOnly = true,
+            CanArrest = true,
+            CanDemote = true,
+            CanBuildInPublic = true
+        });
+
+        Log.Info("Jobs par défaut WW2 créés (avec jobs VIP et Admin) !");
     }
 }
 } // End of namespace Valorprojectrp_ww2.Jobs

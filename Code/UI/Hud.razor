@@ -6,26 +6,54 @@
 @inherits PanelComponent
 
 <root class="ww2-hud">
-    
+
     <div class="job-display" style="background-color: @JobColor.Hex">
         <span class="job-icon">@JobIcon</span>
         <span class="job-name">@JobName</span>
+        @if (IsVip)
+        {
+            <span class="vip-rank-badge" style="background-color: @VipRankColor">@VipRank</span>
+        }
     </div>
+
+    @if (IsVip)
+    {
+        <div class="vip-indicator">
+            <span class="vip-star">★</span>
+            <span>VIP: @VipRank</span>
+        </div>
+    }
 
 </root>
 
 @code {
     private GameObject PlayerObject => Scene.GetAllComponents<PlayerState>()
         .FirstOrDefault(p => p.Network.IsOwner)?.GameObject;
-    
+
     private JobComponent JobComp => PlayerObject?.Components.Get<JobComponent>();
 
     private string JobName => JobComp?.GetJobName() ?? "Sans emploi";
     private string JobIcon => JobComp?.CurrentJob?.Icon ?? "❓";
     private Color JobColor => JobComp?.GetJobColor() ?? Color.Gray;
 
+    private bool IsVip => Connection.Local?.IsVipConnection() ?? false;
+    private string VipRank => Connection.Local?.GetVipRank() ?? "None";
+    private string VipRankColor => GetVipRankColor(VipRank);
+
+    private string GetVipRankColor(string rank)
+    {
+        return rank switch
+        {
+            "ADMIN" => "#FF0000",
+            "PREMIUM" => "#FFD700",
+            "VIP+" => "#FF69B4",
+            "VIP" => "#00BFFF",
+            _ => "#808080"
+        };
+    }
+
     protected override int BuildHash()
-        => System.HashCode.Combine(JobName, JobIcon, JobColor);
+        => System.HashCode.Combine(JobName, JobIcon, JobColor, IsVip, VipRank);
 }
 
 <style>
@@ -36,6 +64,26 @@
         display: flex; align-items: center; gap: 10px;
         font-size: 16px; font-weight: bold; color: white;
         box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        flex-wrap: wrap;
     }
     .job-icon { font-size: 24px; }
+    .vip-rank-badge {
+        padding: 2px 8px; border-radius: 12px;
+        font-size: 12px; font-weight: bold; color: white;
+        text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .vip-indicator {
+        position: absolute; top: 60px; left: 20px;
+        padding: 8px 14px; border-radius: 20px;
+        background: rgba(0,0,0,0.7); color: #FFD700;
+        display: flex; align-items: center; gap: 6px;
+        font-size: 13px; font-weight: 600;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        animation: pulse 2s infinite;
+    }
+    .vip-star { font-size: 16px; }
+    @@keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
 </style>

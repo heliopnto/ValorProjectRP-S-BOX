@@ -3,6 +3,7 @@
 @using Sandbox;
 @using Valorprojectrp_ww2.Factions;
 @using Valorprojectrp_ww2.Jobs;
+@using Valorprojectrp_ww2.Player;
 @namespace Valorprojectrp_ww2.UI
 @inherits PanelComponent
 
@@ -171,11 +172,26 @@
                         <div class="jobs-list">
                             @foreach (var job in jobs)
                             {
-                                <div class="job-entry @(job.IsAvailable() ? "" : "locked")" onclick=@(() => JoinJob(job))>
+                                var canJoin = CanPlayerJoinJob(job);
+                                var isVipOnly = job.VipOnly;
+                                var isAdminOnly = job.AdminOnly;
+
+                                <div class="job-entry @(canJoin ? "" : "locked") @(isVipOnly ? "vip-only" : "") @(isAdminOnly ? "admin-only" : "")"
+                                     onclick=@(() => JoinJob(job))>
                                     <div class="job-header">
                                         <div class="job-icon">@job.Icon</div>
                                         <div class="job-info">
-                                            <div class="job-name">@job.Name</div>
+                                            <div class="job-name">
+                                                @job.Name
+                                                @if (isVipOnly)
+                                                {
+                                                    <span class="vip-badge">★ VIP</span>
+                                                }
+                                                @if (isAdminOnly)
+                                                {
+                                                    <span class="admin-badge">⚡ ADMIN</span>
+                                                }
+                                            </div>
                                             <div class="job-category">
                                                 @job.Category
                                             </div>
@@ -197,19 +213,43 @@
                                                 <div class="detail-label">HEALTH</div>
                                                 <div class="detail-value">@job.Health HP</div>
                                             </div>
+                                            @if (isVipOnly || isAdminOnly)
+                                            {
+                                                <div class="detail-item restriction-info">
+                                                    <div class="detail-label">RESTRICTION</div>
+                                                    <div class="detail-value">
+                                                        @(isAdminOnly ? "Admin Only" : "VIP Required")
+                                                    </div>
+                                                </div>
+                                            }
                                         </div>
                                     </div>
                                     <div class="job-footer">
                                         <div class="job-status">
-                                            @if (job.IsAvailable())
+                                            @if (canJoin)
                                             {
                                                 <span class="status-dot status-available"></span>
                                                 <span class="status-available">AVAILABLE</span>
                                             }
-                                            else
+                                            else if (!job.IsAvailable())
                                             {
                                                 <span class="status-dot status-full"></span>
                                                 <span class="status-full">FULL</span>
+                                            }
+                                            else if (isVipOnly)
+                                            {
+                                                <span class="status-dot status-vip"></span>
+                                                <span class="status-vip">VIP REQUIRED</span>
+                                            }
+                                            else if (isAdminOnly)
+                                            {
+                                                <span class="status-dot status-admin"></span>
+                                                <span class="status-admin">ADMIN ONLY</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-dot status-locked"></span>
+                                                <span class="status-locked">LOCKED</span>
                                             }
                                         </div>
                                         <div class="job-slots">
@@ -296,6 +336,22 @@
             : job.Description;
     }
 
+    private bool CanPlayerJoinJob(JobDefinition job)
+    {
+        if (!job.IsAvailable()) return false;
+
+        var connection = Connection.Local;
+        if (connection == null) return false;
+
+        // Admin check
+        if (job.AdminOnly && !connection.IsHostConnection()) return false;
+
+        // VIP check
+        if (job.VipOnly && !connection.IsVipConnection()) return false;
+
+        return true;
+    }
+
     private void SelectFaction(FactionId faction)
     {
         SelectedFaction = faction;
@@ -352,7 +408,7 @@
 
     private void JoinJob(JobDefinition job)
     {
-        if (!job.IsAvailable()) return;
+        if (!CanPlayerJoinJob(job)) return;
 
         // Log the job selection for debugging
         Log.Info($"[UI Debug] Job selected: {job.Name} (ID: {job.Id}), " +
@@ -381,3 +437,100 @@
         return System.HashCode.Combine(hash1, hash2, hash3, hash4);
     }
 }
+
+<style>
+    /* VIP and Admin badges */
+    .vip-badge {
+        background: linear-gradient(135deg, #00BFFF, #0066CC);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: bold;
+        margin-left: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 4px rgba(0, 191, 255, 0.4);
+    }
+
+    .admin-badge {
+        background: linear-gradient(135deg, #FF0000, #CC0000);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: bold;
+        margin-left: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 4px rgba(255, 0, 0, 0.4);
+    }
+
+    /* VIP-only job entry styling */
+    .job-entry.vip-only {
+        border-left: 3px solid #00BFFF;
+    }
+
+    .job-entry.admin-only {
+        border-left: 3px solid #FF0000;
+    }
+
+    .job-entry.locked.vip-only {
+        opacity: 0.7;
+        background: linear-gradient(90deg, rgba(0, 191, 255, 0.1), transparent);
+    }
+
+    .job-entry.locked.admin-only {
+        opacity: 0.7;
+        background: linear-gradient(90deg, rgba(255, 0, 0, 0.1), transparent);
+    }
+
+    /* Restriction info in job details */
+    .restriction-info .detail-value {
+        color: #00BFFF;
+        font-weight: bold;
+    }
+
+    .job-entry.admin-only .restriction-info .detail-value {
+        color: #FF0000;
+    }
+
+    /* Status indicators */
+    .status-vip {
+        color: #00BFFF;
+    }
+
+    .status-vip .status-dot {
+        background: #00BFFF;
+        box-shadow: 0 0 8px #00BFFF;
+        animation: pulse-vip 1.5s infinite;
+    }
+
+    .status-admin {
+        color: #FF0000;
+    }
+
+    .status-admin .status-dot {
+        background: #FF0000;
+        box-shadow: 0 0 8px #FF0000;
+        animation: pulse-admin 1.5s infinite;
+    }
+
+    .status-locked {
+        color: #888;
+    }
+
+    .status-locked .status-dot {
+        background: #888;
+    }
+
+    @@keyframes pulse-vip {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.2); }
+    }
+
+    @@keyframes pulse-admin {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.2); }
+    }
+</style>
