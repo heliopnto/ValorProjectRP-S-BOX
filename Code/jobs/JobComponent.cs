@@ -18,10 +18,10 @@ namespace Valorprojectrp_ww2.Jobs
         /// Synced list of current weapon entity network IDs for networking
         /// </summary>
         [Property, Sync]
-        private List<int> _currentWeaponNetworkIds { get; set; } = new();
+        private List<Guid> _currentWeaponNetworkIds { get; set; } = new();
 
         private JobDefinition _currentJob;
-        private readonly List<Sandbox.Entity> _currentWeapons = new();
+        private readonly List<GameObject> _currentWeapons = new();
 
         public JobDefinition CurrentJob => _currentJob;
         public Color JobColor => Color.Parse(JobColorHex) ?? Color.Gray;
@@ -107,19 +107,21 @@ namespace Valorprojectrp_ww2.Jobs
                 var className = weaponDef.GetWeaponClassName();
 
                 // Spawn the weapon entity using s&box standard approach
-                var weapon = TypeLibrary.Create<Sandbox.Entity>(className);
+                var weapon = TypeLibrary.Create<GameObject>(className);
 
                 if (weapon == null)
                 {
                     // Try to create without TypeLibrary (direct spawn)
-                    weapon = new Sandbox.Entity();
-                    weapon.SetModel(weaponDef.Model);
-                    weapon.NetworkSpawn();
+                    weapon = new GameObject();
+                    var renderer = weapon.Components.GetOrCreate<ModelRenderer>();
+                    renderer.Model = Model.Load(weaponDef.Model);
+                    // Networking is automatic for GameObjects in the scene
                 }
 
                 if (weapon != null)
                 {
-                    weapon.SetModel(weaponDef.Model);
+                    var renderer = weapon.Components.GetOrCreate<ModelRenderer>();
+                    renderer.Model = Model.Load(weaponDef.Model);
 
                     // Parent the weapon to the player (attach to hand or keep in inventory)
                     weapon.SetParent(GameObject, true);
@@ -150,9 +152,9 @@ namespace Valorprojectrp_ww2.Jobs
             _currentWeaponNetworkIds.Clear();
             foreach (var weapon in _currentWeapons)
             {
-                if (weapon.IsValid() && weapon.Network != null)
+                if (weapon.IsValid() && weapon.Network.Active)
                 {
-                    _currentWeaponNetworkIds.Add(weapon.Network.Id);
+                    _currentWeaponNetworkIds.Add(weapon.Id);
                 }
             }
         }
@@ -164,7 +166,7 @@ namespace Valorprojectrp_ww2.Jobs
             {
                 if (weapon.IsValid())
                 {
-                    weapon.Delete();
+                    weapon.Destroy();
                 }
             }
             _currentWeapons.Clear();
@@ -184,6 +186,6 @@ namespace Valorprojectrp_ww2.Jobs
         /// <summary>
         /// Gets the current weapons for external systems (e.g., UI, save systems)
         /// </summary>
-        public IReadOnlyList<Sandbox.Entity> GetCurrentWeapons() => _currentWeapons.AsReadOnly();
+        public IReadOnlyList<GameObject> GetCurrentWeapons() => _currentWeapons.AsReadOnly();
     }
 }
