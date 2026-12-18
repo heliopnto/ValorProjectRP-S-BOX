@@ -1,9 +1,13 @@
+using Sandbox;
 
-public sealed class MyComponent : Component
+namespace Valorprojectrp_ww2
 {
-	[Property] public string StringProperty { get; set; }
+    public sealed class MyComponent : Component
+    {
+        [Property] public string StringProperty { get; set; }
 
-	protected override void OnUpdate()
-	{
-	}
+        protected override void OnUpdate()
+        {
+        }
+    }
 }

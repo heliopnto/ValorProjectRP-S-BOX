@@ -3,7 +3,9 @@ using System.Linq;
 using Sandbox;
 using Valorprojectrp_ww2.Jobs;
 
-public static class JobNetworking
+namespace Valorprojectrp_ww2.Jobs
+{
+    public static class JobNetworking
 {
     /// <summary>
     /// Un client demande au serveur de lui donner un job
@@ -70,4 +72,5 @@ public static class JobNetworking
     }
 
     // On peut supprimer RequestJobWithId car Rpc.Caller remplace l'ID manuel
+    }
 }

@@ -7,10 +7,12 @@ using Valorprojectrp_ww2.Factions;
 using Valorprojectrp_ww2.Player;
 using Valorprojectrp_ww2.Jobs;
 
-/// <summary>
-/// Représente un job/métier dans le serveur WW2RP
-/// </summary>
-public class JobDefinition
+namespace Valorprojectrp_ww2.Jobs
+{
+    /// <summary>
+    /// Représente un job/métier dans le serveur WW2RP
+    /// </summary>
+    public class JobDefinition
 {
     [JsonPropertyName("id")]
     public string Id { get; set; } = System.Guid.NewGuid().ToString();
@@ -157,4 +159,5 @@ public static class ConnectionExtensions
         var state = playerStates.FirstOrDefault(ps => ps.Network.Owner == connection);
         return state?.GameObject;
     }
+}
 }

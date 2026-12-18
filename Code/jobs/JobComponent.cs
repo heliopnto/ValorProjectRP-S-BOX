@@ -2,184 +2,188 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Sandbox;
 using Valorprojectrp_ww2.Jobs;
 using Valorprojectrp_ww2.Weapons;
 
-public sealed class JobComponent : Sandbox.Component
+namespace Valorprojectrp_ww2.Jobs
 {
-    [Sandbox.Property, Sandbox.Sync] public string JobId { get; private set; }
-    [Sandbox.Property, Sandbox.Sync] public string JobName { get; private set; } = "Sans emploi";
-    [Sandbox.Property, Sandbox.Sync] public string JobColorHex { get; private set; } = "#808080";
-
-    /// <summary>
-    /// Synced list of current weapon entity network IDs for networking
-    /// </summary>
-    [Sandbox.Property, Sandbox.Sync]
-    private List<int> _currentWeaponNetworkIds { get; set; } = new();
-
-    private JobDefinition _currentJob;
-    private readonly List<Sandbox.Entity> _currentWeapons = new();
-
-    public JobDefinition CurrentJob => _currentJob;
-    public Sandbox.Color JobColor => Sandbox.Color.Parse(JobColorHex) ?? Sandbox.Color.Gray;
-
-    public bool HasJob() => _currentJob != null;
-    public string GetJobName() => JobName;
-    public Sandbox.Color GetJobColor() => JobColor;
-    public bool CanArrest() => _currentJob?.CanArrest ?? false;
-    public bool CanDemote() => _currentJob?.CanDemote ?? false;
-    public bool CanBuildInPublic() => _currentJob?.CanBuildInPublic ?? false;
-
-    [Sandbox.Rpc.Broadcast]
-    public void SetJob(JobDefinition job)
+    public sealed class JobComponent : Component
     {
-        // Remove old weapons before assigning new job
-        RemoveCurrentWeapons();
+        [Property, Sync] public string JobId { get; private set; }
+        [Property, Sync] public string JobName { get; private set; } = "Sans emploi";
+        [Property, Sync] public string JobColorHex { get; private set; } = "#808080";
 
-        _currentJob = job;
-        JobId = job.Id;
-        JobName = job.Name;
-        JobColorHex = job.ColorHex;
+        /// <summary>
+        /// Synced list of current weapon entity network IDs for networking
+        /// </summary>
+        [Property, Sync]
+        private List<int> _currentWeaponNetworkIds { get; set; } = new();
 
-        // Clear synced weapon network IDs
-        _currentWeaponNetworkIds.Clear();
+        private JobDefinition _currentJob;
+        private readonly List<Entity> _currentWeapons = new();
 
-        if (IsProxy) return;
+        public JobDefinition CurrentJob => _currentJob;
+        public Color JobColor => Color.Parse(JobColorHex) ?? Color.Gray;
 
-        ApplyJobStats();
-        ApplyJobModel();
-        ApplyJobWeapons();
+        public bool HasJob() => _currentJob != null;
+        public string GetJobName() => JobName;
+        public Color GetJobColor() => JobColor;
+        public bool CanArrest() => _currentJob?.CanArrest ?? false;
+        public bool CanDemote() => _currentJob?.CanDemote ?? false;
+        public bool CanBuildInPublic() => _currentJob?.CanBuildInPublic ?? false;
 
-        Sandbox.Log.Info($"[JobComponent] {GameObject.Name} -> {job.Name}");
-    }
-
-    private void ApplyJobStats()
-    {
-        if (_currentJob == null) return;
-        // TODO: Implémente santé/armure
-    }
-
-    private void ApplyJobModel()
-    {
-        if (_currentJob == null) return;
-
-        if (Components.TryGet<Sandbox.SkinnedModelRenderer>(out var renderer))
+        [Rpc.Broadcast]
+        public void SetJob(JobDefinition job)
         {
-            var model = Sandbox.Model.Load(_currentJob.Model);
-            if (model != null)
-                renderer.Model = model;
-        }
-    }
+            // Remove old weapons before assigning new job
+            RemoveCurrentWeapons();
 
-    private void ApplyJobWeapons()
-    {
-        if (_currentJob == null) return;
+            _currentJob = job;
+            JobId = job.Id;
+            JobName = job.Name;
+            JobColorHex = job.ColorHex;
 
-        // Ensure WeaponManager is initialized
-        var _ = WeaponManager.AllWeapons;
+            // Clear synced weapon network IDs
+            _currentWeaponNetworkIds.Clear();
 
-        var weapons = WeaponManager.GetWeaponsAvailableForJob(_currentJob);
-        if (weapons.Count == 0)
-        {
-            Sandbox.Log.Info($"[JobComponent] Aucune arme définie pour le job {_currentJob.Name}");
-            return;
+            if (IsProxy) return;
+
+            ApplyJobStats();
+            ApplyJobModel();
+            ApplyJobWeapons();
+
+            Log.Info($"[JobComponent] {GameObject.Name} -> {job.Name}");
         }
 
-        foreach (var weaponDef in weapons)
+        private void ApplyJobStats()
         {
-            GiveWeapon(weaponDef);
+            if (_currentJob == null) return;
+            // TODO: Implémente santé/armure
         }
 
-        // Sync weapon network IDs to clients
-        UpdateSyncedWeaponIds();
-
-        Sandbox.Log.Info($"[JobComponent] {weapons.Count} arme(s) donnée(s) pour le job {_currentJob.Name}");
-    }
-
-    private void GiveWeapon(WeaponDefinition weaponDef)
-    {
-        try
+        private void ApplyJobModel()
         {
-            // Create weapon entity using the class name
-            var className = weaponDef.GetWeaponClassName();
+            if (_currentJob == null) return;
 
-            // Spawn the weapon entity using s&box standard approach
-            var weapon = Sandbox.TypeLibrary.Create<Sandbox.Entity>(className);
-
-            if (weapon == null)
+            if (Components.TryGet<SkinnedModelRenderer>(out var renderer))
             {
-                // Try to create without TypeLibrary (direct spawn)
-                weapon = new Sandbox.Entity();
-                weapon.SetModel(weaponDef.Model);
-                weapon.NetworkSpawn();
-            }
-
-            if (weapon != null)
-            {
-                weapon.SetModel(weaponDef.Model);
-
-                // Parent the weapon to the player (attach to hand or keep in inventory)
-                weapon.SetParent(GameObject, true);
-                weapon.LocalPosition = Sandbox.Vector3.Zero;
-                weapon.LocalRotation = Sandbox.Rotation.Identity;
-
-                // Track the weapon for cleanup and networking
-                _currentWeapons.Add(weapon);
-
-                Sandbox.Log.Info($"[JobComponent] Arme donnée: {weaponDef.Name} ({className})");
-            }
-            else
-            {
-                Sandbox.Log.Warning($"[JobComponent] Impossible de créer l'arme: {className} pour {weaponDef.Name}");
+                var model = Model.Load(_currentJob.Model);
+                if (model != null)
+                    renderer.Model = model;
             }
         }
-        catch (Exception ex)
-        {
-            Sandbox.Log.Error($"[JobComponent] Erreur lors de la création de l'arme {weaponDef.Name}: {ex.Message}");
-        }
-    }
 
-    /// <summary>
-    /// Updates the synced list of weapon network IDs for networking
-    /// </summary>
-    private void UpdateSyncedWeaponIds()
-    {
-        _currentWeaponNetworkIds.Clear();
-        foreach (var weapon in _currentWeapons)
+        private void ApplyJobWeapons()
         {
-            if (weapon.IsValid() && weapon.Network != null)
+            if (_currentJob == null) return;
+
+            // Ensure WeaponManager is initialized
+            var _ = WeaponManager.AllWeapons;
+
+            var weapons = WeaponManager.GetWeaponsAvailableForJob(_currentJob);
+            if (weapons.Count == 0)
             {
-                _currentWeaponNetworkIds.Add(weapon.Network.Id);
+                Log.Info($"[JobComponent] Aucune arme définie pour le job {_currentJob.Name}");
+                return;
+            }
+
+            foreach (var weaponDef in weapons)
+            {
+                GiveWeapon(weaponDef);
+            }
+
+            // Sync weapon network IDs to clients
+            UpdateSyncedWeaponIds();
+
+            Log.Info($"[JobComponent] {weapons.Count} arme(s) donnée(s) pour le job {_currentJob.Name}");
+        }
+
+        private void GiveWeapon(WeaponDefinition weaponDef)
+        {
+            try
+            {
+                // Create weapon entity using the class name
+                var className = weaponDef.GetWeaponClassName();
+
+                // Spawn the weapon entity using s&box standard approach
+                var weapon = TypeLibrary.Create<Entity>(className);
+
+                if (weapon == null)
+                {
+                    // Try to create without TypeLibrary (direct spawn)
+                    weapon = new Entity();
+                    weapon.SetModel(weaponDef.Model);
+                    weapon.NetworkSpawn();
+                }
+
+                if (weapon != null)
+                {
+                    weapon.SetModel(weaponDef.Model);
+
+                    // Parent the weapon to the player (attach to hand or keep in inventory)
+                    weapon.SetParent(GameObject, true);
+                    weapon.LocalPosition = Vector3.Zero;
+                    weapon.LocalRotation = Rotation.Identity;
+
+                    // Track the weapon for cleanup and networking
+                    _currentWeapons.Add(weapon);
+
+                    Log.Info($"[JobComponent] Arme donnée: {weaponDef.Name} ({className})");
+                }
+                else
+                {
+                    Log.Warning($"[JobComponent] Impossible de créer l'arme: {className} pour {weaponDef.Name}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[JobComponent] Erreur lors de la création de l'arme {weaponDef.Name}: {ex.Message}");
             }
         }
-    }
 
-    private void RemoveCurrentWeapons()
-    {
-        // Remove tracked weapons first
-        foreach (var weapon in _currentWeapons)
+        /// <summary>
+        /// Updates the synced list of weapon network IDs for networking
+        /// </summary>
+        private void UpdateSyncedWeaponIds()
         {
-            if (weapon.IsValid())
+            _currentWeaponNetworkIds.Clear();
+            foreach (var weapon in _currentWeapons)
             {
-                weapon.Delete();
+                if (weapon.IsValid() && weapon.Network != null)
+                {
+                    _currentWeaponNetworkIds.Add(weapon.Network.Id);
+                }
             }
         }
-        _currentWeapons.Clear();
 
-        // Clear synced weapon IDs
-        _currentWeaponNetworkIds.Clear();
+        private void RemoveCurrentWeapons()
+        {
+            // Remove tracked weapons first
+            foreach (var weapon in _currentWeapons)
+            {
+                if (weapon.IsValid())
+                {
+                    weapon.Delete();
+                }
+            }
+            _currentWeapons.Clear();
+
+            // Clear synced weapon IDs
+            _currentWeaponNetworkIds.Clear();
+        }
+
+        protected override void OnDestroy()
+        {
+            RemoveCurrentWeapons();
+
+            if (Network.Owner != null)
+                JobManager.RemovePlayer(Network.Owner);
+        }
+
+        /// <summary>
+        /// Gets the current weapons for external systems (e.g., UI, save systems)
+        /// </summary>
+        public IReadOnlyList<Entity> GetCurrentWeapons() => _currentWeapons.AsReadOnly();
     }
-
-    protected override void OnDestroy()
-    {
-        RemoveCurrentWeapons();
-
-        if (Network.Owner != null)
-            JobManager.RemovePlayer(Network.Owner);
-    }
-
-    /// <summary>
-    /// Gets the current weapons for external systems (e.g., UI, save systems)
-    /// </summary>
-    public IReadOnlyList<Sandbox.Entity> GetCurrentWeapons() => _currentWeapons.AsReadOnly();
 }

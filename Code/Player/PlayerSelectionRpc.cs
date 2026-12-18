@@ -2,6 +2,7 @@ namespace Valorprojectrp_ww2.Player
 {
     using Sandbox;
     using Valorprojectrp_ww2.Factions;
+    using Valorprojectrp_ww2.Jobs;
 
     public static class PlayerSelectionRpc
     {
