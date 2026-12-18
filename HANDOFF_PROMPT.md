@@ -15,6 +15,12 @@ Remote Git: `https://github.com/heliopnto/ValorProjectRP-S-BOX.git` (branche mai
 - ✅ **MIGRATION Entity → GameObject EFFECTUÉE** (commit 1b2dc93)
   - Fichier: `Code/jobs/JobComponent.cs`
   - Remplace l'ancienne API `Sandbox.Entity` par l'API moderne `GameObject` de s&box
+- ✅ **PHASE 2 SUITE TERMINÉE : VIP System + Rank System** (commit 6d5a713)
+  - **VipManager.cs** : Système VIP complet (VIP, VIP+, PREMIUM, ADMIN) avec expiration
+  - **RankManager.cs** : Hiérarchie militaire complète (28 rangs US Army + 28 rangs Germany)
+  - **Jobs VIP/Admin** : Sniper (VIP), Commander (ADMIN) pour les 2 factions
+  - **UI** : Badges VIP/Admin dans JobMenu, HUD avec rang VIP, CharacterMenu avec sélection de rang
+  - **Console commands** : vip_add/remove/list/check, rank_promote/demote/set
 
 ## Corrections appliquées (dernière session)
 
@@ -47,14 +53,22 @@ Remote Git: `https://github.com/heliopnto/ValorProjectRP-S-BOX.git` (branche mai
 - **Documentation officielle** : https://wiki.sbox.dev/ + s&box Discord #dev-chat
 - **Source de vérité** : s&box editor → Help → API Reference, ou décompiler les assemblies dans `bin/managed/`
 
+### Fixes de build (session actuelle)
+- Ajout `using System.Text.Json.Serialization` dans VipManager/RankManager
+- Fix ConCmd : `[ConCmd("cmd")]` au lieu de 3 arguments + utilisation de `Rpc.Caller`
+- Fix `@keyframes` → `@@keyframes` dans les Razor (.razor)
+- RootNamespace corrigé : `Sandbox` → `Valorprojectrp_ww2` dans les .csproj
+
 ## Prochaines étapes
-1. Phase 2 Suite : VIP System (IsVipConnection), Rank System, HUD complet
-2. Tester en jeu : MainMenu → CharacterMenu → JobMenu avec armes
-3. Valider le networking des armes (synchro IDs via `_currentWeaponNetworkIds`)
+1. **Tester en jeu** : MainMenu → CharacterMenu → JobMenu avec armes + VIP/Rank
+2. **Valider le networking** des armes (synchro IDs via `_currentWeaponNetworkIds`)
+3. **Éventuel** : Système de progression XP pour les rangs, boutique VIP, panel admin UI
 
 ## Commandes utiles
 - Lancer s&box → Addons → valorprojectrp_ww2
 - Console s&box : `debug_factions`, `debug_jobs`, `debug_spawns`, `debug_validate`, `debug_local`
+- **VIP** : `vip_add <steamid> [rank] [days]`, `vip_remove`, `vip_list`, `vip_check`
+- **Rangs** : `rank_promote <steamid> [faction]`, `rank_demote`, `rank_set <steamid> <rankId>`
 
 ## Structure namespaces
 ```
@@ -82,6 +96,6 @@ git push origin main
 
 ---
 
-**DERNIER COMMIT** : `1b2dc93` - "Fix: Replace deprecated Sandbox.Entity API with modern GameObject API"
+**DERNIER COMMIT** : `6d5a713` - "feat: VIP System & Rank System implementation"
 **TRAVAILLER DEPUIS** : `C:\Users\craft\Documents\S&box Projects\valorprojectrp_ww2`
 **SI CLEAR** : Relire ce fichier + docs s&box (wiki.sbox.dev) pour retrouver le contexte API
