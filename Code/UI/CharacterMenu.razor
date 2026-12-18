@@ -143,6 +143,58 @@
     .chip-row .chip[style*="background"] {
         font-weight: 600;
     }
+
+    /* Job selection styling */
+    .job-chip {
+        padding: 0.5rem 1rem;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: all 0.2s ease;
+        min-width: 180px;
+        text-align: left;
+    }
+    .job-chip:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .job-chip-selected {
+        background: #007bff;
+        color: white;
+        border-color: #007bff;
+    }
+    .job-chip-locked {
+        opacity: 0.5;
+        background: #f5f5f5;
+        cursor: not-allowed;
+    }
+    .job-chip-vip {
+        border-color: #00BFFF;
+        background: linear-gradient(90deg, rgba(0, 191, 255, 0.1), transparent);
+    }
+    .job-chip-admin {
+        border-color: #FF0000;
+        background: linear-gradient(90deg, rgba(255, 0, 0, 0.1), transparent);
+    }
+    .job-chip-name {
+        font-weight: 600;
+    }
+    .job-chip-category {
+        font-size: 0.75rem;
+        opacity: 0.8;
+    }
+    .job-chip-badge {
+        font-size: 0.7rem;
+        padding: 1px 6px;
+        border-radius: 8px;
+        margin-left: 0.5rem;
+    }
+    .job-chip-badge.vip {
+        background: #00BFFF;
+        color: white;
+    }
+    <span class="job-chip-badge admin">ADMIN</span>
 </style>
 
 <root class="hll-menu @(IsOpen ? "is-open" : "")">
@@ -191,6 +243,10 @@
                         var rankColor = rankDef?.ColorHex ?? "#808080";
                         var rankIcon = rankDef?.Icon ?? "🎖️";
 
+                        var jobDef = JobManager.GetJob(character.JobId);
+                        var jobName = jobDef?.Name ?? character.JobId;
+                        var jobIcon = jobDef?.Icon ?? "❓";
+
                         // Check VIP status for current player (all chars belong to current player)
                         var isCurrentPlayerVip = Connection.Local?.IsVipConnection() ?? false;
                         var currentPlayerVipRank = Connection.Local?.GetVipRank() ?? "None";
@@ -219,6 +275,10 @@
                                             <span class="rank-icon">@rankIcon</span>
                                             @rankName (@rankShort)
                                         </span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Role:</span>
+                                        <span class="detail-value">@jobIcon @jobName</span>
                                     </div>
                                     @if (!string.IsNullOrWhiteSpace(character.Description))
                                     {
@@ -339,8 +399,55 @@
                 }
             </div>
             <div class="form-group">
-                <label>Job ID (auto-generated):</label>
-                <input type="text" value="@_currentCharacter.JobId" class="form-input" readonly />
+                <label>Job / Role:</label>
+                @if (_availableJobs.Any())
+                {
+                    <div class="chip-row">
+                        @foreach (var job in _availableJobs)
+                        {
+                            var canJoin = CanPlayerJoinJob(job);
+                            var isVipOnly = job.VipOnly;
+                            var isAdminOnly = job.AdminOnly;
+                            var isSelected = _currentCharacter.JobId == job.Id;
+
+                            <div class="job-chip @(isSelected ? "job-chip-selected" : "") @(!canJoin ? "job-chip-locked" : "") @(isVipOnly ? "job-chip-vip" : "") @(isAdminOnly ? "job-chip-admin" : "")"
+                                 onclick="@(() => SelectJob(job))">
+                                <div class="job-chip-name">
+                                    @job.Icon @job.Name
+                                    @if (isVipOnly)
+                                    {
+                                        <span class="job-chip-badge vip">★ VIP</span>
+                                    }
+                                    @if (isAdminOnly)
+                                    {
+                                        <span class="job-chip-badge admin">ADMIN</span>
+                                    }
+                                </div>
+                                <div class="job-chip-category">@job.Category</div>
+                            </div>
+                        }
+                    </div>
+                    @if (string.IsNullOrEmpty(_currentCharacter.JobId))
+                    {
+                        <div style="font-size: 0.8rem; color: #666; margin-top: 0.5rem;">
+                            Please select a job/role for your character
+                        </div>
+                    }
+                    else
+                    {
+                        var selectedJob = JobManager.GetJob(_currentCharacter.JobId);
+                        <div style="font-size: 0.8rem; color: #28a745; margin-top: 0.5rem;">
+                            Selected: @(selectedJob?.Icon ?? "") @(selectedJob?.Name ?? _currentCharacter.JobId)
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div style="font-size: 0.85rem; color: #666; padding: 0.5rem; background: #f5f5f5; border-radius: 4px;">
+                        No jobs available for this faction/division. Please select a faction and division first.
+                    </div>
+                    <input type="text" value:bind="@_currentCharacter.JobId" class="form-input" placeholder="Job ID (manual)" style="margin-top: 0.5rem;" />
+                }
             </div>
         </div>
         <div class="modal-footer">
@@ -350,7 +457,7 @@
     </div>
 }
 
-@code 
+@code
 {
     [Property] public bool IsOpen { get; set; } = true; // Open by default on spawn
 
@@ -368,6 +475,7 @@
     private List<DivisionDefinition> _filteredDivisions = new();
     private readonly string[] _sexOptions = new[] { "Male", "Female", "Other" };
     private List<RankDefinition> _availableRanks = new();
+    private List<JobDefinition> _availableJobs = new();
 
     // String-backed wrappers for numeric fields, since text binding works on strings.
     private string _ageRPText
@@ -407,9 +515,8 @@
             return;
         }
 
-        // In a real game you would use the SteamID; for now we fall back to the connection ID.
-        // TODO: replace with actual SteamID when available.
-        var steamId = connection.Id.ToString();
+        // Use SteamID for character persistence
+        var steamId = connection.SteamId.ToString();
 
         _characters = CharacterManager.GetAllCharacters(steamId).ToList();
     }
@@ -436,6 +543,45 @@
         }
 
         _availableRanks = RankManager.GetRanksForFaction(factionId);
+    }
+
+    // --------------------------------------------------------------
+    // Load available jobs for the selected faction and division
+    // --------------------------------------------------------------
+    private void LoadJobsForFactionAndDivision(string factionId, string divisionId)
+    {
+        if (string.IsNullOrEmpty(factionId) || string.IsNullOrEmpty(divisionId))
+        {
+            _availableJobs = new List<JobDefinition>();
+            return;
+        }
+
+        // Ensure JobManager is initialized
+        var _ = JobManager.AllJobs;
+
+        _availableJobs = JobManager.AllJobs.Values
+            .Where(j => j.GetStringFactionId().Equals(factionId, StringComparison.OrdinalIgnoreCase) &&
+                        j.GetStringDivisionId().Equals(divisionId, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+
+    // --------------------------------------------------------------
+    // Check if local player can join a job
+    // --------------------------------------------------------------
+    private bool CanPlayerJoinJob(JobDefinition job)
+    {
+        if (!job.IsAvailable()) return false;
+
+        var connection = Connection.Local;
+        if (connection == null) return false;
+
+        // Admin check
+        if (job.AdminOnly && !connection.IsHostConnection()) return false;
+
+        // VIP check
+        if (job.VipOnly && !connection.IsVipConnection()) return false;
+
+        return true;
     }
 
     // --------------------------------------------------------------
@@ -475,8 +621,7 @@
         // Initialize filtered divisions based on default (empty) faction
         _filteredDivisions = new List<DivisionDefinition>();
         _availableRanks = new List<RankDefinition>();
-        // Update JobId based on initial values
-        _currentCharacter.UpdateJobId();
+        _availableJobs = new List<JobDefinition>();
         _modalMode = "create";
         _showModal = true;
         StateHasChanged();
@@ -510,14 +655,19 @@
 
             // Load ranks for this faction
             LoadRanksForFaction(_currentCharacter.FactionStringId);
+
+            // Load jobs for this faction/division
+            if (!string.IsNullOrEmpty(_currentCharacter.DivisionStringId))
+            {
+                LoadJobsForFactionAndDivision(_currentCharacter.FactionStringId, _currentCharacter.DivisionStringId);
+            }
         }
         else
         {
             _filteredDivisions = new List<DivisionDefinition>();
             _availableRanks = new List<RankDefinition>();
+            _availableJobs = new List<JobDefinition>();
         }
-        // Ensure JobId is consistent with faction/division/rank
-        _currentCharacter.UpdateJobId();
         _modalMode = "edit";
         _showModal = true;
         StateHasChanged();
@@ -532,9 +682,6 @@
 
     private void SaveCharacter()
     {
-        // Auto-generate JobId based on faction, division, rank
-        _currentCharacter.UpdateJobId();
-
         var connection = Connection.Local;
         if (connection == null)
         {
@@ -542,8 +689,8 @@
             return;
         }
 
-        // TODO: replace with actual SteamID when available
-        var steamId = connection.Id.ToString();
+        // Use SteamID for character persistence
+        var steamId = connection.SteamId.ToString();
         _currentCharacter.SteamId = steamId;
 
         if (_modalMode == "create")
@@ -576,14 +723,16 @@
             .ToList();
         // Reset division selection when faction changes
         _currentCharacter.DivisionStringId = "";
-        _currentCharacter.UpdateJobId(); // Update JobId when faction changes
+        _currentCharacter.JobId = ""; // Reset job when faction changes
 
         // Load ranks for this faction
         LoadRanksForFaction(factionId);
 
         // Set default rank for the faction
         _currentCharacter.RankStringId = RankManager.GetDefaultRank(factionId);
-        _currentCharacter.UpdateJobId();
+
+        // Clear jobs since division is reset
+        _availableJobs = new List<JobDefinition>();
 
         StateHasChanged();
     }
@@ -592,7 +741,14 @@
     private void SelectDivision(string divisionId)
     {
         _currentCharacter.DivisionStringId = divisionId;
-        _currentCharacter.UpdateJobId(); // Update JobId when division changes
+        _currentCharacter.JobId = ""; // Reset job when division changes
+
+        // Load jobs for this faction/division
+        if (!string.IsNullOrEmpty(_currentCharacter.FactionStringId))
+        {
+            LoadJobsForFactionAndDivision(_currentCharacter.FactionStringId, divisionId);
+        }
+
         StateHasChanged();
     }
 
@@ -600,10 +756,22 @@
     private void SelectRank(string rankId)
     {
         _currentCharacter.RankStringId = rankId;
-        _currentCharacter.UpdateJobId(); // Update JobId when rank changes
+        StateHasChanged();
+    }
+
+    // Called when a job chip is clicked
+    private void SelectJob(JobDefinition job)
+    {
+        if (!CanPlayerJoinJob(job))
+        {
+            Log.Info($"[CharacterMenu] Cannot join job {job.Name} - VIP/Admin required");
+            return;
+        }
+
+        _currentCharacter.JobId = job.Id;
         StateHasChanged();
     }
 
     protected override int BuildHash()
-        => System.HashCode.Combine(IsOpen, _isLoading, _characters?.Count ?? 0, _showModal, _modalMode);
+        => System.HashCode.Combine(IsOpen, _isLoading, _characters?.Count ?? 0, _showModal, _modalMode, _availableJobs?.Count ?? 0);
 }

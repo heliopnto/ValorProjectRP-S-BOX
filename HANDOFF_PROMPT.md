@@ -21,6 +21,13 @@ Remote Git: `https://github.com/heliopnto/ValorProjectRP-S-BOX.git` (branche mai
   - **Jobs VIP/Admin** : Sniper (VIP), Commander (ADMIN) pour les 2 factions
   - **UI** : Badges VIP/Admin dans JobMenu, HUD avec rang VIP, CharacterMenu avec sélection de rang
   - **Console commands** : vip_add/remove/list/check, rank_promote/demote/set
+- ✅ **SESSION ACTUELLE - CORRECTIONS CRITIQUES** :
+  - **JobComponent.cs** : Fix weapon spawning - les armes sont maintenant créées comme GameObjects visuels enfants du joueur (au lieu d'essayer TypeLibrary.Create avec des classNames inexistants)
+  - **CharacterData.cs** : JobId n'est plus auto-généré (us_army_standard_private) mais stocké directement - correspond aux vrais JobIds (us_rifleman, us_medic, etc.)
+  - **CharacterManager.cs** : Ne fait plus d'auto-génération de JobId
+  - **CharacterMenu.razor** : Ajout sélection de job réelle (chip row avec badges VIP/Admin, vérification permissions)
+  - **ConnectionExtensions.cs** : Nouveau fichier pour les extensions Connection (IsVipConnection, GetVipRank, IsHostConnection, GetPlayerGameObject) - retiré de JobDefinition.cs
+  - **CharacterMenu** : Utilise maintenant SteamId au lieu de Connection.Id pour la persistance
 
 ## Corrections appliquées (dernière session)
 
@@ -29,7 +36,7 @@ Remote Git: `https://github.com/heliopnto/ValorProjectRP-S-BOX.git` (branche mai
 **Erreurs corrigées** : CS0234 (Entity introuvable) + CS1061 (méthodes manquantes sur GameObject)
 
 ### Fichiers modifiés
-1. **Code/jobs/JobComponent.cs** - Migration complète vers GameObject API
+1. **Code/jobs/JobComponent.cs** - Migration complète vers GameObject API + Fix weapon spawning
 
 ### Changements clés dans JobComponent.cs
 | Ancienne API (obsolète) | Nouvelle API (s&box Scene) |
@@ -62,7 +69,8 @@ Remote Git: `https://github.com/heliopnto/ValorProjectRP-S-BOX.git` (branche mai
 ## Prochaines étapes
 1. **Tester en jeu** : MainMenu → CharacterMenu → JobMenu avec armes + VIP/Rank
 2. **Valider le networking** des armes (synchro IDs via `_currentWeaponNetworkIds`)
-3. **Éventuel** : Système de progression XP pour les rangs, boutique VIP, panel admin UI
+3. **Vérifier les modèles d'armes** : les modèles référencés (models/weapons/w_*.vmdl) doivent exister dans les assets
+4. **Éventuel** : Système de progression XP pour les rangs, boutique VIP, panel admin UI
 
 ## Commandes utiles
 - Lancer s&box → Addons → valorprojectrp_ww2

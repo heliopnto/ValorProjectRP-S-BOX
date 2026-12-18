@@ -49,30 +49,27 @@ namespace Valorprojectrp_ww2.Player
         [JsonPropertyName("rankStringId")]
         public string RankStringId { get; set; } = "private";
 
-        // Job ID (derived from faction, division, rank; stored for convenience and performance)
+        // Job ID (actual job ID from JobManager - e.g., "us_rifleman", "us_medic", etc.)
+        // This is now set directly when creating/editing a character, not auto-generated
         [JsonPropertyName("jobId")]
         public string JobId { get; set; } = "";
-
-        // Update the JobId based on current faction, division, and rank.
-        // This method should be called whenever FactionStringId, DivisionStringId, or RankStringId changes.
-        public void UpdateJobId()
-        {
-            // Convention: jobId = factionStringId + "_" + divisionStringId + "_" + rankStringId
-            // But we must ensure the job exists in JobManager. If not, we can try to fall back or log warning.
-            if (!string.IsNullOrEmpty(FactionStringId) &&
-                !string.IsNullOrEmpty(DivisionStringId) &&
-                !string.IsNullOrEmpty(RankStringId))
-            {
-                JobId = $"{FactionStringId}_{DivisionStringId}_{RankStringId}";
-            }
-            else
-            {
-                JobId = "";
-            }
-        }
 
         // Helper method to get full name
         [JsonIgnore]
         public string FullName => $"{FirstName} {LastName}".Trim();
+
+        /// <summary>
+        /// Updates the JobId to a default job for the current faction/division if not set.
+        /// This is a fallback for backwards compatibility.
+        /// </summary>
+        public void EnsureJobId()
+        {
+            if (string.IsNullOrEmpty(JobId) && !string.IsNullOrEmpty(FactionStringId) && !string.IsNullOrEmpty(DivisionStringId))
+            {
+                // Try to find a default job for this faction/division
+                // The actual job selection should be done in the UI
+                JobId = $"{FactionStringId}_{DivisionStringId}_rifleman";
+            }
+        }
     }
 }

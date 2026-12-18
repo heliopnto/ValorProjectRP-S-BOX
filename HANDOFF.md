@@ -13,10 +13,17 @@ Projet WW2RP (s&box addon) - Framework WW2 Roleplay
 - ✅ **MIGRATION Entity → GameObject EFFECTUÉE** (commit 1b2dc93)
 - ✅ **PHASE 2 SUITE TERMINÉE : VIP System + Rank System** (commit 6d5a713)
   - **VipManager.cs** : Système VIP (VIP, VIP+, PREMIUM, ADMIN) + expiration
-  - **RankManager.cs** : 28 rangs US Army + 28 rangs Germany/Wehrmacht
+  - **RankManager.cs** : 56 rangs total (US Army + Germany)
   - Jobs VIP (Sniper) et Admin (Commander) pour 2 factions
   - UI : Badges VIP/Admin, HUD VIP, CharacterMenu avec rangs
   - Console commands : vip_*, rank_*
+- ✅ **SESSION ACTUELLE - CORRECTIONS CRITIQUES** :
+  - **JobComponent.cs** : Fix weapon spawning - les armes sont maintenant créées comme GameObjects visuels enfants du joueur (au lieu d'essayer TypeLibrary.Create avec des classNames inexistants)
+  - **CharacterData.cs** : JobId n'est plus auto-généré (us_army_standard_private) mais stocké directement - correspond aux vrais JobIds (us_rifleman, us_medic, etc.)
+  - **CharacterManager.cs** : Ne fait plus d'auto-génération de JobId
+  - **CharacterMenu.razor** : Ajout sélection de job réelle (chip row avec badges VIP/Admin, vérification permissions)
+  - **ConnectionExtensions.cs** : Nouveau fichier pour les extensions Connection (IsVipConnection, GetVipRank, IsHostConnection, GetPlayerGameObject) - retiré de JobDefinition.cs
+  - **CharacterMenu** : Utilise maintenant SteamId au lieu de Connection.Id pour la persistance
 
 ## Corrections appliquées (Session actuelle)
 
@@ -40,19 +47,20 @@ Projet WW2RP (s&box addon) - Framework WW2 Roleplay
 ### UI Updates
 - **JobMenu.razor** : Badges ★ VIP / ⚡ ADMIN, status "VIP REQUIRED", animations
 - **Hud.razor** : Badge rang VIP coloré + indicateur pulsant
-- **CharacterMenu.razor** : Sélection rang par faction (chips colorés), indicateur VIP
+- **CharacterMenu.razor** : Sélection rang par faction (chips colorés), indicateur VIP, **sélection de job avec badges VIP/Admin**
 
 ### Fixes Build
 - `using System.Text.Json.Serialization` pour JsonPropertyName/JsonIgnore
 - ConCmd : signature `[ConCmd("name")]` + `Rpc.Caller` au lieu de paramètre Connection
 - CSS : `@@keyframes` au lieu de `@keyframes` dans Razor
-- RootNamespace : `Sandbox` → `Valorprojectrp_ww2` dans .csproj
+- RootNamespace : `Sandbox` → `Valorprojectrp_ww2` dans les .csproj
 
 ## Prochaines étapes
 1. **Vérifier build** : Lancer s&box → Addons → valorprojectrp_ww2
 2. **Tester en jeu** : MainMenu → CharacterMenu → JobMenu avec armes + VIP/Rank
 3. **Valider networking** armes (synchro IDs via `_currentWeaponNetworkIds`)
-4. **Optionnel** : XP progression rangs, boutique VIP, panel admin UI
+4. **Vérifier modèles d'armes** : les modèles référencés (models/weapons/w_*.vmdl) doivent exister dans les assets
+5. **Optionnel** : XP progression rangs, boutique VIP, panel admin UI
 
 ## Commandes utiles
 - `dotnet build` (dans s&box) / Lancer s&box → Addons → valorprojectrp_ww2

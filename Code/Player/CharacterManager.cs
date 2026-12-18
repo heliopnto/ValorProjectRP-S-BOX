@@ -116,8 +116,8 @@ namespace Valorprojectrp_ww2.Player
             if (string.IsNullOrEmpty(character.Id))
                 character.Id = Guid.NewGuid().ToString();
 
-            // Update JobId based on current faction/division/rank
-            character.UpdateJobId();
+            // Ensure JobId is set (fallback if not provided)
+            character.EnsureJobId();
 
             var characters = LoadCharactersForSteamId(steamId);
             characters.Add(character);
@@ -148,8 +148,8 @@ namespace Valorprojectrp_ww2.Player
 
                 // Ensure SteamId consistency
                 updatedCharacter.SteamId = steamId;
-                // Update JobId based on current faction/division/rank
-                updatedCharacter.UpdateJobId();
+                // Ensure JobId is set (fallback if not provided)
+                updatedCharacter.EnsureJobId();
 
                 characters[index] = updatedCharacter;
                 SaveCharactersForSteamId(steamId, characters);

@@ -59,7 +59,7 @@ namespace Valorprojectrp_ww2.Jobs
         private void ApplyJobStats()
         {
             if (_currentJob == null) return;
-            // TODO: Implémente santé/armure
+            // TODO: Implement health/armor
         }
 
         private void ApplyJobModel()
@@ -103,40 +103,40 @@ namespace Valorprojectrp_ww2.Jobs
         {
             try
             {
-                // Create weapon entity using the class name
-                var className = weaponDef.GetWeaponClassName();
+                // Create a visual weapon representation as a child GameObject
+                // This is for visual representation only - actual weapon functionality would be a separate system
+                var weapon = new GameObject();
 
-                // Spawn the weapon entity using s&box standard approach
-                var weapon = TypeLibrary.Create<GameObject>(className);
+                // Add model renderer for the weapon
+                var renderer = weapon.Components.GetOrCreate<ModelRenderer>();
 
-                if (weapon == null)
+                // Load the weapon model
+                var model = Model.Load(weaponDef.Model);
+                if (model != null)
                 {
-                    // Try to create without TypeLibrary (direct spawn)
-                    weapon = new GameObject();
-                    var renderer = weapon.Components.GetOrCreate<ModelRenderer>();
-                    renderer.Model = Model.Load(weaponDef.Model);
-                    // Networking is automatic for GameObjects in the scene
-                }
-
-                if (weapon != null)
-                {
-                    var renderer = weapon.Components.GetOrCreate<ModelRenderer>();
-                    renderer.Model = Model.Load(weaponDef.Model);
-
-                    // Parent the weapon to the player (attach to hand or keep in inventory)
-                    weapon.SetParent(GameObject, true);
-                    weapon.LocalPosition = Vector3.Zero;
-                    weapon.LocalRotation = Rotation.Identity;
-
-                    // Track the weapon for cleanup and networking
-                    _currentWeapons.Add(weapon);
-
-                    Log.Info($"[JobComponent] Arme donnée: {weaponDef.Name} ({className})");
+                    renderer.Model = model;
+                    Log.Info($"[JobComponent] Loaded model for weapon: {weaponDef.Name} ({weaponDef.Model})");
                 }
                 else
                 {
-                    Log.Warning($"[JobComponent] Impossible de créer l'arme: {className} pour {weaponDef.Name}");
+                    Log.Warning($"[JobComponent] Could not load model for weapon: {weaponDef.Name} ({weaponDef.Model}) - using fallback");
+                    // Keep the weapon object but without a model (invisible but tracked)
                 }
+
+                // Parent the weapon to the player (attach to hand or keep in inventory)
+                // Using SetParent with worldPositionStays=true keeps the weapon at world position
+                // We'll position it relative to the player
+                weapon.SetParent(GameObject, true);
+                weapon.LocalPosition = Vector3.Zero;
+                weapon.LocalRotation = Rotation.Identity;
+
+                // Networking is automatic for GameObjects in the scene
+                // The weapon will be networked because it's a child of the player GameObject
+
+                // Track the weapon for cleanup and networking
+                _currentWeapons.Add(weapon);
+
+                Log.Info($"[JobComponent] Arme donnée (visual): {weaponDef.Name} - Network ID: {weapon.Id}");
             }
             catch (Exception ex)
             {
